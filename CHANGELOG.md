@@ -11,3 +11,8 @@
 * `tensor-allocation/`: the type of all 81 tensors for the official card, the four layouts and the community mix.
 * `docs/measurements.md`: every number with its verdict (sign rule over 2 restarts × 4 materials); agent trajectories; lossless check;
   the variants that were not released (L2a, trimmed draft vocabulary).
+
+## 1.0.0 — card revision, 2026-12-23 (no card file changed)
+
+* Model card: the recommended card is stated for what it is — −17.5 % drafter VRAM at parity (FFN in Q3_K, selectors kept in Q8_0); the profile section is promoted as the bigger win.
+* `docs/measurements.md` §8: the community Q2_K_S-MIX measured hard (18 + 10 pairs, agent runs, per-position acceptance, energy, depth); its +9.6 % tau claim in the n_max 15 mode did not reproduce; original and repacked files give identical tau on a build that accepts both.

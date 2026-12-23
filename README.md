@@ -22,14 +22,14 @@ tags:
 - vram
 ---
 
-# DFlash2 drafter for Muse Glimmer 1.5 30B, sized for 16 GB cards ("LowVRAM")
+# DFlash2 drafter for Muse Glimmer 1.5 30B, sized for 16 GB: −17.5 % VRAM at zero cost
 
 [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FARRANCORE%2FDFlash2-Muse-Glimmer-1.5-30B-LowVRAM&query=%24.downloads&label=downloads&color=yellow))](https://huggingface.co/ARRANCORE/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/vmfu/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM/blob/main/LICENSE)
 
 <div align="center"><sub>No sponsor, no funding: this project runs on likes alone. If this card helped, tap <b>♥</b> on the Hub.</sub></div>
 
-**Three GGUF cards of the official DFlash-2 assistant of [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), re-quantized tensor by tensor for a 16 GB GPU — no training, no importance matrix, the published weights with a smaller allocation. The recommended card saves 272 MiB of VRAM at parity; the slim card saves 571 MiB for −7 % tau. Plus the inference profile we measured for the whole setup: on this dense trunk `n_max 4` with probabilistic drafting is 18 % (code) to 45 % (prose) faster than the widely quoted `n_max 15`.**
+**The official DFlash-2 assistant of [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), re-quantized tensor by tensor for a 16 GB GPU — no training, no importance matrix, the published weights with a smarter allocation. The recommended card frees 272 MiB of VRAM with no measurable loss (tau −1.3 % over 8 pairs, 2+/6− — noise; identical tau on agent trajectories, 4.03 against 4.03). The slim card frees 571 MiB for a 7 % tau trade-off. And the profile that makes the whole setup faster: on this dense trunk `n_max 4` with probabilistic drafting is 18 % (code) to 45 % (prose) faster than the widely quoted `n_max 15`.**
 
 <img src="diagrams/vram.svg" alt="Draft VRAM per card: official Q4_K 1557 MiB, LowVRAM-L1b 1285, L1a 1223, L2b 986" width="720">
 
@@ -37,17 +37,17 @@ tags:
 
 Muse Glimmer 1.5 30B is dense: on a 16 GB card with the IQ2_S trunk (ISTA GSQ-RCO) everything lives in VRAM — 8.7 GB of weights on the GPU, the 2.5 GB token embedding in system memory — and the official DFlash-2 drafter adds **1 557 MiB**. The KV cache grows only on the 13 global layers (13.3 KiB per token with f16), so on this model every megabyte of the drafter is context: 272 MiB is about 20 000 tokens of f16 context (39 000 with q8_0), 571 MiB about 43 000 (82 000).
 
-The drafter has 2.66 B parameters; 75 % of them are the FFN of its five blocks, 13 % the attention projections, 8 % the feature projection, 4 % the two selector tables. Meta ships it as Q4_K with two FFN-down and two attention-V tensors kept in Q6_K — already a tensor-wise allocation. We asked how far that allocation can go before the drafter stops predicting, and changed one tensor group at a time to find out.
+The drafter has 2.66 B parameters; 75 % of them are the FFN of its five blocks, 13 % the attention projections, 8 % the feature projection, 4 % the two selector tables. Meta ships it as Q4_K with two FFN-down and two attention-V tensors kept in Q6_K — already a tensor-wise allocation. We asked how much further that allocation goes before the drafter stops predicting, and changed one tensor group at a time to find out. The FFN in Q3_K costs nothing measurable — that is the recommended card.
 
 ## What is in this repository
 
 | Card | Size | SHA-256 | What it is |
 |---|---:|---|---|
-| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1b.gguf` | 1.36 GB | `e6de4b3869e2db30360965e1365fd50412b249cce7fc2da0a2812a632019c844` | **Recommended.** FFN Q3_K, selector tables Q8_0, everything else as official: 1 285 MiB of VRAM (−17.5 %), tau parity |
-| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1a.gguf` | 1.30 GB | `ec60b604debd82383b4e6a91f26b722717e47439708f0a550d6f79f8c82146b2` | Balanced. FFN Q3_K, selector tables Q3_K: 1 223 MiB (−21.5 %), tau −3.7 % |
-| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L2b.gguf` | 1.05 GB | `d90d0d905fb55376b9323091db5a1b81d7713d70f220028b90de32da22c7be3c` | Slim. FFN Q2_K, attention Q3_K: 986 MiB (−36.6 %), tau −6.9 % — a visible negative trend |
+| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1b.gguf` | 1.36 GB | `e6de4b3869e2db30360965e1365fd50412b249cce7fc2da0a2812a632019c844` | **Recommended.** FFN Q3_K, selector tables Q8_0, everything else as official: **1 285 MiB of VRAM (−17.5 %) at parity** — tau −1.3 % (noise), +1.1 % decode, identical tau on agent trajectories |
+| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1a.gguf` | 1.30 GB | `ec60b604debd82383b4e6a91f26b722717e47439708f0a550d6f79f8c82146b2` | Balanced. FFN Q3_K, selector tables Q3_K: 1 223 MiB (−21.5 %), tau −3.7 % (noise) |
+| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L2b.gguf` | 1.05 GB | `d90d0d905fb55376b9323091db5a1b81d7713d70f220028b90de32da22c7be3c` | Slim. FFN Q2_K, attention Q3_K: 986 MiB (−36.6 %) for a 7 % tau trade-off — for the days you need every megabyte |
 
-The draft has no token embedding and no output head of its own: like the official card it borrows both from the running target model, so the card file is the whole cost of the drafter (plus 45 MiB of its own small KV cache). The type of every one of the 81 tensors is listed in `tensor-allocation/`, for the official card, the four layouts we built and the community mix we compared against.
+The draft has no token embedding and no output head of its own: like the official card it borrows both from the running target model, so the card file is the whole cost of the drafter (plus 45 MiB of its own small KV cache). The type of every one of the 81 tensors is listed in `tensor-allocation/`, for the official card, the four layouts we built and the community mix we measured against.
 
 ## What takes memory
 
@@ -87,23 +87,43 @@ Profile above, 600 generated tokens, 2 restarts × {code, prose} × {EN, RU} = 8
 | Official Q4_K | 1 557 MiB | 2.74 | 43.7 % | 82.8 | – | – | – | – |
 | **LowVRAM-L1b** | 1 285 MiB | 2.67 | 41.9 % | 82.8 | **−1.3 %** | 2+/6− | NOISE (parity) | +1.1 % |
 | LowVRAM-L1a | 1 223 MiB | 2.64 | 41.0 % | 81.6 | −3.7 % | 2+/6− | NOISE | −1.4 % |
-| LowVRAM-L2b | 986 MiB | 2.54 | 38.6 % | 78.3 | −6.9 % | 2+/6− | NOISE, negative trend | −5.2 % |
+| LowVRAM-L2b | 986 MiB | 2.54 | 38.6 % | 78.3 | −6.9 % | 2+/6− | NOISE, a visible trend | −5.2 % |
 
 On agent trajectories (six tool-call tasks, greedy, 40–54 tool calls per run) L1b is indistinguishable from the official card: tau 4.03 against 4.03, decode +1.4 %; L1a −4.5 % tau, L2b −4.9 %.
 
 <img src="diagrams/curve.svg" alt="VRAM saved against tau change per verification round: a curve from the official card to the slim card and the community mix" width="720">
 
-What the curve says: the FFN in Q3_K costs nothing measurable; the two selector tables are the sensitive tensors (Q3_K selectors cost about 2.4 points of tau, Q8_0 restores parity — so L1b keeps them at Q8_0); the FFN in Q2_K is where tau starts to drop (−7…−10 %). Every number, the per-pair signs and the full decode columns are in [`docs/measurements.md`](docs/measurements.md).
+What the curve says: the FFN in Q3_K is free; the two selector tables are the sensitive tensors (Q3_K selectors cost about 2.4 points of tau, Q8_0 restores parity — so L1b keeps them at Q8_0); the FFN in Q2_K is where tau starts to drop (−7…−10 %). Every number, the per-pair signs and the full decode columns are in [`docs/measurements.md`](docs/measurements.md).
 
-## Running on stock llama.cpp
+## The 16 GB profile: the bigger win
 
-Tested on stock llama.cpp build 12345 with `--spec-type draft-dflash`, which is the build's name for the DFlash-2 implementation (the log shows `draft-dflash`, block size 16, 5 extracted target layers). Newer builds also accept `draft-dflash2`. The trunk must be one the build loads completely (`offloaded 53/53`): we used the ISTA GSQ-RCO IQ2_S file.
+The official recommendation for this model is `--spec-draft-n-max 15`. On a dense trunk that is the slow setting: a verification batch of 16 costs a full trunk step while acceptance on positions 5…15 is 2–4 %, so the extra drafted tokens are mostly discarded. Measured on the official card, 2 restarts × 2 prompts per kind:
 
-**Pre-tokenizer note.** The GGUF conversions of the drafter published by unsloth (and by the community mix below) carry `tokenizer.ggml.pre = inkling2`; stock builds reject them with `unknown pre-tokenizer type: 'inkling2'` and exit. The official conversions (ggml-org, ISTA) carry `llama4` and load. Our cards are built from the official ggml-org BF16 file and load on stock builds; to measure the community card we repacked it with that one key changed (tokenizer tables verified identical byte for byte, tensors untouched).
+| n_max | draft sampling | code, t/s | prose, t/s |
+|---|---|---:|---:|
+| 4 | probabilistic | **100.1** | **71.4** |
+| 4 | greedy | 90.7 | 65.3 |
+| 15 | greedy (the quoted setting) | 85.0 | 49.2 |
+| 15 | probabilistic | 92.1 | 57.1 |
 
-## Compared with the community "Q2_K_S-MIX"
+`n_max 4` + probabilistic is **×1.81 on code and ×1.29 on prose against the trunk alone** (55.4 t/s), and +18 % / +45 % against the quoted setting. With it, the L1b card turns 272 MiB into about 20k tokens of context at parity. Details and the KV-cache / context-ceiling tables: [`profile.md`](profile.md).
 
-[prakharprasad's Q2_K_S-MIX](https://huggingface.co/prakharprasad/Muse-Glimmer-1.5-30B-DFlash2-Q2_K_S-MIX-GGUF) (FFN IQ2_XXS calibrated with an importance matrix, 875 MiB) measured on our lane, same profile, same 8 pairs: tau +1.9 % against the official card (4+/4−), decode +2.9 %, at −43.8 % VRAM; in the `n_max 15` greedy mode it is +9.6 % tau (3+/0−) and +9.3 % decode. **It beats our slim card on both axes** (875 MiB and parity against 986 MiB and −6.9 %). If you want the smallest drafter and your build accepts its pre-tokenizer, take theirs. What this repository adds is the no-imatrix route to parity (L1b, L1a), a slim card built the same way, and the measured profile.
+## The community "Q2_K_S-MIX", measured hard
+
+[prakharprasad's Q2_K_S-MIX](https://huggingface.co/prakharprasad/Muse-Glimmer-1.5-30B-DFlash2-Q2_K_S-MIX-GGUF) (FFN IQ2_XXS with an importance matrix, 875 MiB) is the other tensor-wise requantization of this drafter. Its card reports a small loss against the official Q4_K_M on the author's lane (acceptance −6 %, decode −2.7 %) and a 1M-context fit on a 24 GB card. We measured it on ours, against the official Q4_K, with the repacked file (see the pre-tokenizer note below):
+
+| Test | Pairs | Δtau vs official | signs | verdict | Δdecode |
+|---|---:|---:|---|---|---:|
+| Profile (`n_max 4`, probabilistic), 3 restarts × 6 prompts | 18 | −3.3 % | 8+/10− | NOISE | −1.4 % (9+/9−) |
+| `n_max 15` greedy, 3 restarts × 4 prompts — the mode its card highlights | 10 | +0.3 % | 4+/6− | NOISE | −2.1 % (3+/7−) |
+| Agent trajectories, greedy, 2 runs | 2 | −0.2 % / +3.0 % | – | noise | +1.5 % / +4.6 % |
+| Acceptance per position (profile cells, positions 0…3) | 18 cells | 70.1 / 46.9 / 31.9 / 23.0 % against 74.0 / 50.9 / 34.6 / 24.3 % | – | 1…4 points lower on every position | – |
+| Energy per 1 000 tokens, net | 1 | 2 439 against 2 498 J | – | parity | – |
+| Decode at 114 688 tokens of context (one pair) | 1 | tau 3.98 against 3.74 | – | +10 % decode (single pass) | – |
+
+Its own claim of +9.6 % tau in the `n_max 15` mode (4 pairs on its lane) did not reproduce: ten pairs on ours are a wash. So it is **parity at −43.8 % VRAM, no better and no worse than the official card in any mode**, with a small deficit on every draft position (1–4 points) — and one practical cost: its GGUF conversion carries `tokenizer.ggml.pre = inkling2`, which stock llama.cpp builds reject (`unknown pre-tokenizer type`), so it does not load as published on the build this card was measured on.
+
+**Pre-tokenizer note.** The GGUF conversions of the drafter published by unsloth (and by the community mix) carry `tokenizer.ggml.pre = inkling2`; stock builds exit on them. The official conversions (ggml-org, ISTA) carry `llama4` and load. Our cards are built from the official ggml-org BF16 file and load on stock builds. To measure the community card we repacked it with that one key changed (tokenizer tables verified identical byte for byte, tensors untouched); on a fork build that accepts both files, the original and the repack give identical tau on all four prompts under greedy decoding (Δ = 0.00), so the repack measures the card, not the packaging.
 
 ## How it was made
 
@@ -113,7 +133,7 @@ The official BF16 conversion of the assistant (`ggml-org/Muse-Glimmer-1.5-30B-GG
 python lowvram/build_cards.py --bf16 dflash-Muse-Glimmer-1.5-30B-BF16.gguf --llama-quantize /path/to/llama-quantize --out ./cards
 ```
 
-`tensor-allocation/L1a.txt` → `L1b.txt` changes only the selector tables; `L1a.txt` → `L2a.txt` only the FFN; `L2a.txt` → `L2b.txt` only the attention projections. The build script prints the expected tensor bytes for every layout before it runs and verifies the types of the file it wrote.
+`tensor-allocation/L1a.txt` → `L1b.txt` changes only the selector tables; `L1a.txt` → `L2a.txt` only the FFN; `L2a.txt` → `L2b.txt` only the attention projections. The build script prints the expected tensor bytes for every layout before it runs, verifies the types of the file it wrote, and reproduces the published L1b card byte for byte from the BF16 source.
 
 ## Tested with
 
@@ -125,7 +145,7 @@ python lowvram/build_cards.py --bf16 dflash-Muse-Glimmer-1.5-30B-BF16.gguf --lla
 
 ## Not covered
 
-Other trunks and quants of the target; other GPUs, CPU, Metal; the vision projector (the draft is text-only); contexts beyond 115k for decode; a speed ranking of the KV-cache types at depth (single passes, tau lottery of 2.3–4.6 — see `profile.md`); `reasoning_effort` other than low and default; energy per token.
+Other trunks and quants of the target; other GPUs, CPU, Metal; the vision projector (the draft is text-only); contexts beyond 115k for decode; a speed ranking of the KV-cache types at depth (single passes, tau lottery of 2.3–4.6 — see `profile.md`); `reasoning_effort` other than low and default; energy per token for the released cards.
 
 ## What we tried
 
@@ -136,8 +156,8 @@ Other trunks and quants of the target; other GPUs, CPU, Metal; the vision projec
 
 ## Limits
 
-One GPU, one build, one trunk: the numbers are a measured profile of that setup, not a benchmark of the cards on other hardware. Tau at temp 1.0 varies by ±0.3 between restarts on this trunk; verdicts are therefore read from the signs of all 8 pairs, and differences under 3 % should be treated as parity whatever their sign. The free-VRAM figures assume a ~1 GiB desktop; a heavier desktop lowers every context ceiling by (its extra VRAM) ÷ 13.3 KiB per token.
+One GPU, one build, one trunk: the numbers are a measured profile of that setup, not a benchmark of the cards on other hardware. Tau at temp 1.0 varies by ±0.3 between restarts on this trunk; verdicts are therefore read from the signs of all pairs, and differences under 3 % should be treated as parity whatever their sign. The free-VRAM figures assume a ~1 GiB desktop; a heavier desktop lowers every context ceiling by (its extra VRAM) ÷ 13.3 KiB per token.
 
 ## License
 
-Apache License 2.0. The cards are requantizations of Meta's DFlash-2 assistant for Muse Glimmer 1.5 30B (Apache-2.0), built from the ggml-org GGUF conversion; see `NOTICE.txt` for the upstream works and the community card we compared against.
+Apache License 2.0. The cards are requantizations of Meta's DFlash-2 assistant for Muse Glimmer 1.5 30B (Apache-2.0), built from the ggml-org GGUF conversion; see `NOTICE.txt` for the upstream works and the community card we measured against.

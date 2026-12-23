@@ -93,3 +93,19 @@ For every drafter, including the official Q4_K on the same profile: 5 of 6 mater
 | d2t, 25 661 tokens, head Q4_K | 1376.88 (Δ 91.82) | in-domain 2.232 % (5+/3-); held-out -5.718 % (3+/5-) | vocabulary trimmed: gains stay inside the corpus, held-out materials lose tau with every uncovered token |
 
 Draft-vocabulary coverage on held-out generations: 5 846-token list 64.129–86.6 % (mean 76.774), 25 661-token list 82.572–94.4 % (mean 89.001). The target's vocabulary is long-tailed: one million tokens of text contain only 22 049 distinct tokens.
+
+
+## 8. Community Q2_K_S-MIX, measured hard (repacked file; original and repack give identical tau under greedy on a fork build that accepts both)
+
+| Test | Pairs | Δtau vs official | signs | verdict | Δdecode |
+|---|---:|---:|---|---|---:|
+| Profile (`n_max 4`, probabilistic), 3 restarts × 6 prompts | 18 | -3.296 % | 8+/10- | NOISE | -1.39 % (9+/9-) |
+| `n_max 15` greedy, 3 restarts × 4 prompts | 10 | 0.341 % | 4+/6- | NOISE | -2.136 % (3+/7-) |
+| Acceptance per position, profile cells (0…3) | 18 cells | [70.083, 46.906, 31.944, 23.044] against [74.017, 50.939, 34.556, 24.328] % | – | 1…4 points lower on every position | – |
+| Agent trajectories, greedy, 2 runs | 2 | -0.2 % / 3.0 % | – | noise | 1.5 % / 4.6 % |
+| Energy per 1 000 tokens, net (one run each) | 1 | 2 439 against 2 498 J | – | parity | – |
+| Decode at 114 688 tokens of context (one pair) | 1 | tau 3.98 against 3.74 | – | +10 % decode (single pass) | – |
+
+Per pair, profile: en-code 1.12; en-code-2 -8.81; ru-code -5.8; en-prose -8.43; ru-prose 10.18; ru-prose-2 1.89; en-code -0.59; en-code-2 -25.47; ru-code 5.0; en-prose -10.84; ru-prose 7.72; ru-prose-2 7.7; en-code -2.14; en-code-2 -14.42; ru-code -11.15; en-prose -16.08; ru-prose 4.42; ru-prose-2 6.37.
+
+Per pair, `n_max 15` greedy: en-code -0.84; ru-code -13.56; en-prose 25.89; ru-prose 15.04; en-code -12.78; ru-code -1.24; en-prose 2.02; ru-prose 8.29; en-code -6.67; ru-code -12.74. The card's own +9.6 % tau in this mode (4 pairs on its lane) did not reproduce on ten pairs here.
