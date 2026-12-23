@@ -1,0 +1,91 @@
+# LowVRAM-L2b: ['blk\\..*\\.ffn_(gate|up|down)\\.weight=Q2_K', 'blk\\..*\\.attn_(q|k|v|output)\\.weight=Q3_K', 'selector_(predecessor|successor)\\.weight=Q3_K'] — tensor allocation of the 81 draft tensors
+# tensor	type	dimensions	bytes	group
+blk.0.ffn_conv_base	F32	6656x2x2	106496	ffn
+blk.0.ffn_down.weight	Q2_K	19968x6656	43610112	ffn
+blk.0.ffn_gate.weight	Q2_K	6656x19968	43610112	ffn
+blk.0.ffn_norm.weight	F32	6656	26624	ffn
+blk.0.ffn_up.weight	Q2_K	6656x19968	43610112	ffn
+blk.1.ffn_conv_base	F32	6656x2x2	106496	ffn
+blk.1.ffn_down.weight	Q2_K	19968x6656	43610112	ffn
+blk.1.ffn_gate.weight	Q2_K	6656x19968	43610112	ffn
+blk.1.ffn_norm.weight	F32	6656	26624	ffn
+blk.1.ffn_up.weight	Q2_K	6656x19968	43610112	ffn
+blk.2.ffn_conv_base	F32	6656x2x2	106496	ffn
+blk.2.ffn_down.weight	Q2_K	19968x6656	43610112	ffn
+blk.2.ffn_gate.weight	Q2_K	6656x19968	43610112	ffn
+blk.2.ffn_norm.weight	F32	6656	26624	ffn
+blk.2.ffn_up.weight	Q2_K	6656x19968	43610112	ffn
+blk.3.ffn_conv_base	F32	6656x2x2	106496	ffn
+blk.3.ffn_down.weight	Q2_K	19968x6656	43610112	ffn
+blk.3.ffn_gate.weight	Q2_K	6656x19968	43610112	ffn
+blk.3.ffn_norm.weight	F32	6656	26624	ffn
+blk.3.ffn_up.weight	Q2_K	6656x19968	43610112	ffn
+blk.4.ffn_conv_base	F32	6656x2x2	106496	ffn
+blk.4.ffn_down.weight	Q2_K	19968x6656	43610112	ffn
+blk.4.ffn_gate.weight	Q2_K	6656x19968	43610112	ffn
+blk.4.ffn_norm.weight	F32	6656	26624	ffn
+blk.4.ffn_up.weight	Q2_K	6656x19968	43610112	ffn
+blk.0.attn_conv_base	F32	6656x2x2	106496	attn
+blk.0.attn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.0.attn_k.weight	Q3_K	6656x1024	2928640	attn
+blk.0.attn_k_norm.weight	F32	128	512	attn
+blk.0.attn_norm.weight	F32	6656	26624	attn
+blk.0.attn_output.weight	Q3_K	4096x6656	11714560	attn
+blk.0.attn_q.weight	Q3_K	6656x4096	11714560	attn
+blk.0.attn_q_norm.weight	F32	128	512	attn
+blk.0.attn_v.weight	Q3_K	6656x1024	2928640	attn
+blk.0.ffn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.1.attn_conv_base	F32	6656x2x2	106496	attn
+blk.1.attn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.1.attn_k.weight	Q3_K	6656x1024	2928640	attn
+blk.1.attn_k_norm.weight	F32	128	512	attn
+blk.1.attn_norm.weight	F32	6656	26624	attn
+blk.1.attn_output.weight	Q3_K	4096x6656	11714560	attn
+blk.1.attn_q.weight	Q3_K	6656x4096	11714560	attn
+blk.1.attn_q_norm.weight	F32	128	512	attn
+blk.1.attn_v.weight	Q3_K	6656x1024	2928640	attn
+blk.1.ffn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.2.attn_conv_base	F32	6656x2x2	106496	attn
+blk.2.attn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.2.attn_k.weight	Q3_K	6656x1024	2928640	attn
+blk.2.attn_k_norm.weight	F32	128	512	attn
+blk.2.attn_norm.weight	F32	6656	26624	attn
+blk.2.attn_output.weight	Q3_K	4096x6656	11714560	attn
+blk.2.attn_q.weight	Q3_K	6656x4096	11714560	attn
+blk.2.attn_q_norm.weight	F32	128	512	attn
+blk.2.attn_v.weight	Q3_K	6656x1024	2928640	attn
+blk.2.ffn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.3.attn_conv_base	F32	6656x2x2	106496	attn
+blk.3.attn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.3.attn_k.weight	Q3_K	6656x1024	2928640	attn
+blk.3.attn_k_norm.weight	F32	128	512	attn
+blk.3.attn_norm.weight	F32	6656	26624	attn
+blk.3.attn_output.weight	Q3_K	4096x6656	11714560	attn
+blk.3.attn_q.weight	Q3_K	6656x4096	11714560	attn
+blk.3.attn_q_norm.weight	F32	128	512	attn
+blk.3.attn_v.weight	Q3_K	6656x1024	2928640	attn
+blk.3.ffn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.4.attn_conv_base	F32	6656x2x2	106496	attn
+blk.4.attn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+blk.4.attn_k.weight	Q3_K	6656x1024	2928640	attn
+blk.4.attn_k_norm.weight	F32	128	512	attn
+blk.4.attn_norm.weight	F32	6656	26624	attn
+blk.4.attn_output.weight	Q3_K	4096x6656	11714560	attn
+blk.4.attn_q.weight	Q3_K	6656x4096	11714560	attn
+blk.4.attn_q_norm.weight	F32	128	512	attn
+blk.4.attn_v.weight	Q3_K	6656x1024	2928640	attn
+blk.4.ffn_conv_proj.weight	Q4_K	6656x1664	6230016	conv
+enc.output_norm.weight	F32	6656	26624	norms
+fc.weight	Q4_K	33280x6656	124600320	fc
+output_norm.weight	F32	6656	26624	norms
+selector_hidden.weight	Q4_K	6656x256	958464	selectors
+selector_predecessor.weight	Q3_K	256x202048	22225280	selectors
+selector_successor.weight	Q3_K	256x202048	22225280	selectors
+#
+# type histogram (MiB):
+#   Q2_K	623.8
+#   Q3_K	182.0
+#   Q4_K	179.2
+#   F32	1.3
+#
+# total tensor bytes: 1034282752 (986.4 MiB)

@@ -1,0 +1,151 @@
+{
+ "source_bf16": {
+  "repo": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+  "file": "dflash-Muse-Glimmer-1.5-30B-BF16.gguf",
+  "sha256": "6b908d77470299c0e9861f4ee9bd2baacdfb129e64119546ca78053e753e8817"
+ },
+ "base_type": "Q4_K",
+ "cards": {
+  "L1a": {
+   "overrides": [
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=Q3_K",
+    "selector_(predecessor|successor)\\.weight=Q3_K"
+   ],
+   "tensor_mib": 1222.6,
+   "size": 1295104416,
+   "sha256": "ec60b604debd82383b4e6a91f26b722717e47439708f0a550d6f79f8c82146b2",
+   "released_as": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1a.gguf",
+   "role": "balanced",
+   "vram_after_load_mib": 1222.63,
+   "groups": {
+    "norms": {
+     "F32": 0.1
+    },
+    "fc": {
+     "Q4_K": 118.8
+    },
+    "selectors": {
+     "Q4_K": 0.9,
+     "Q3_K": 42.4
+    },
+    "attn": {
+     "F32": 0.6,
+     "Q4_K": 182.8
+    },
+    "conv": {
+     "Q4_K": 59.4
+    },
+    "ffn": {
+     "F32": 0.6,
+     "Q3_K": 816.9
+    }
+   }
+  },
+  "L1b": {
+   "overrides": [
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=Q3_K",
+    "selector_(predecessor|successor)\\.weight=Q8_0"
+   ],
+   "tensor_mib": 1285.1,
+   "size": 1360567968,
+   "sha256": "e6de4b3869e2db30360965e1365fd50412b249cce7fc2da0a2812a632019c844",
+   "released_as": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1b.gguf",
+   "role": "recommended",
+   "vram_after_load_mib": 1285.06,
+   "groups": {
+    "norms": {
+     "F32": 0.1
+    },
+    "fc": {
+     "Q4_K": 118.8
+    },
+    "selectors": {
+     "Q4_K": 0.9,
+     "Q8_0": 104.8
+    },
+    "attn": {
+     "F32": 0.6,
+     "Q4_K": 182.8
+    },
+    "conv": {
+     "Q4_K": 59.4
+    },
+    "ffn": {
+     "F32": 0.6,
+     "Q3_K": 816.9
+    }
+   }
+  },
+  "L2a": {
+   "overrides": [
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=Q2_K",
+    "selector_(predecessor|successor)\\.weight=Q3_K"
+   ],
+   "tensor_mib": 1029.5,
+   "size": 1092628896,
+   "sha256": "15c266d683ffc199c78a7b51d0540c1214578c5ae922752cc59e9048eb88b914",
+   "released_as": null,
+   "role": "dominated by the slim card (less VRAM saved, more tau lost)",
+   "vram_after_load_mib": 1029.53,
+   "groups": {
+    "norms": {
+     "F32": 0.1
+    },
+    "fc": {
+     "Q4_K": 118.8
+    },
+    "selectors": {
+     "Q4_K": 0.9,
+     "Q3_K": 42.4
+    },
+    "attn": {
+     "F32": 0.6,
+     "Q4_K": 182.8
+    },
+    "conv": {
+     "Q4_K": 59.4
+    },
+    "ffn": {
+     "F32": 0.6,
+     "Q2_K": 623.8
+    }
+   }
+  },
+  "L2b": {
+   "overrides": [
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=Q2_K",
+    "blk\\..*\\.attn_(q|k|v|output)\\.weight=Q3_K",
+    "selector_(predecessor|successor)\\.weight=Q3_K"
+   ],
+   "tensor_mib": 986.4,
+   "size": 1047368096,
+   "sha256": "d90d0d905fb55376b9323091db5a1b81d7713d70f220028b90de32da22c7be3c",
+   "released_as": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L2b.gguf",
+   "role": "slim",
+   "vram_after_load_mib": 986.37,
+   "groups": {
+    "norms": {
+     "F32": 0.1
+    },
+    "fc": {
+     "Q4_K": 118.8
+    },
+    "selectors": {
+     "Q4_K": 0.9,
+     "Q3_K": 42.4
+    },
+    "attn": {
+     "F32": 0.6,
+     "Q3_K": 139.6
+    },
+    "conv": {
+     "Q4_K": 59.4
+    },
+    "ffn": {
+     "F32": 0.6,
+     "Q2_K": 623.8
+    }
+   }
+  }
+ }
+}

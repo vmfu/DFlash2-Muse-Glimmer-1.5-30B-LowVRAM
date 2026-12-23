@@ -1,0 +1,24 @@
+DFlash2 drafter cards for Muse Glimmer 1.5 30B ("LowVRAM") for llama.cpp
+Copyright 2026 ARRANCORE · vmfu
+(ARRANCORE on Hugging Face, vmfu on GitHub)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains tensor-wise requantizations of the official DFlash-2 assistant of Muse Glimmer 1.5 30B.
+No new weights were trained: every card is the published draft body with a different quantization type per
+tensor group. The upstream works are:
+
+* Muse Glimmer 1.5 30B and its DFlash-2 assistant by Meta Superintelligence Labs
+  https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+  https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant
+  Apache License 2.0. Source of every tensor in the cards.
+* The GGUF conversion of the assistant by the llama.cpp maintainers (ggml-org)
+  https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF
+  Apache License 2.0. The BF16 file that was requantized here (tokenizer pre-type "llama4", which stock
+  llama.cpp builds accept; the unsloth conversion carries "inkling2" and is not loadable by them).
+* The GSQ-RCO IQ2_S trunk of Muse Glimmer 1.5 30B by ISTA-DASLab, against which every number was measured
+  https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF
+  Apache License 2.0. Not part of this repository.
+* "Q2_K_S-MIX" by prakharprasad (recipe by HermiHg, importance matrix via the andrew-paul dflash-imatrix patch)
+  https://huggingface.co/prakharprasad/Muse-Glimmer-1.5-30B-DFlash2-Q2_K_S-MIX-GGUF
+  Apache License 2.0. Measured on our lane for the comparison table; not redistributed here.
+* DFlash-2 by inco AI and Z-Lab; the card-building tool (dflash_adapt) comes from our earlier Bonsai release.
