@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-25
+
+* `LowVRAM-L3` — recommended: FFN IQ2_XXS calibrated with an importance matrix, attention/fc/conv Q3_K, selectors Q6_K; **849.1 MiB of draft VRAM (−45.5 % vs the official Q4_K)**. 12 pairs in one session with the official card and L1b: tau +3.359 % vs official (9+/3-), -1.238 % vs L1b (4+/8-), decode +4.867 % / -1.358 %; agent trajectories +1.0 / +0.6 % tau; lossless as the official card.
+* `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-imatrix-ffn-onpolicy.dat` — the importance matrix of the 15 FFN tensors (collected in a live speculative session on our own prompts: 24 profile requests, two agent sessions, 128k/128k/220k contexts); `lowvram/build_cards.py --imatrix`.
+* `docs/measurements.md` §9–11: the sensitivity map (attention, fc, conv_proj, selectors measured one group at a time — no group loses tau), the FFN curve IQ3_XXS / IQ2_XS / IQ2_XXS with two calibration corpora (on-policy against six short prompts: parity either way), the L3 combination.
+* `tensor-allocation/L3.txt` and the five sensitivity-map allocations; `tests/test_alloc.py` extended; `card/build.json` lists the tested cards.
+
 ## 1.0.0 — 2026-12-23
 
 * Three cards built from the official BF16 DFlash-2 assistant with a tensor-wise allocation (no imatrix, no training):

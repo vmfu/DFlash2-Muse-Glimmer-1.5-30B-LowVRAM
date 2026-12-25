@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lowvram"
-version = "1.0.0"
+version = "1.1.0"
 description = "Tensor-wise quantized DFlash-2 drafter cards for Muse Glimmer 1.5 30B (llama.cpp)"
 requires-python = ">=3.8"
 license = {text = "Apache-2.0"}

@@ -3,9 +3,12 @@
 
 The official DFlash-2 assistant (`dflash-Muse-Glimmer-1.5-30B-BF16.gguf`, Meta / ggml-org conversion) is quantized with
 `llama-quantize --pure --tensor-type <regex>=<type>`; every tensor that no rule matches gets the base type Q4_K, 1-D norms and
-conv bases stay F32. No imatrix, no training, no new weights: the cards are the official body with a tensor-wise allocation.
+conv bases stay F32. No training, no new weights: the cards are the official body with a tensor-wise allocation. The L3 card
+(1.1.0) additionally needs an importance matrix for its IQ2_XXS FFN — the one published with this repository (collected on our
+own prompts in a live speculative session) or one collected the same way on yours:
 
-    python build_cards.py --bf16 dflash-Muse-Glimmer-1.5-30B-BF16.gguf --llama-quantize /path/to/llama-quantize --out ./cards
+    python build_cards.py --bf16 dflash-Muse-Glimmer-1.5-30B-BF16.gguf --llama-quantize /path/to/llama-quantize --out ./cards \
+        --imatrix DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-imatrix-ffn-onpolicy.dat
     python build_cards.py --dry-run ...          # print the commands and the expected tensor types, build nothing
 
 Requirements: Python 3.8+, `llama-quantize` from a llama.cpp build that knows the `dflash` architecture.
@@ -29,8 +32,12 @@ LAYOUTS = {                                   # card -> (overrides for llama-qua
     "L2a": ([r"blk\..*\.ffn_(gate|up|down)\.weight=Q2_K", r"selector_(predecessor|successor)\.weight=Q3_K"], "L1a + FFN Q2_K"),
     "L2b": ([r"blk\..*\.ffn_(gate|up|down)\.weight=Q2_K", r"blk\..*\.attn_(q|k|v|output)\.weight=Q3_K",
              r"selector_(predecessor|successor)\.weight=Q3_K"], "L2a + attention projections Q3_K"),
+    "L3": ([r"blk\..*\.attn_(q|k|v|output)\.weight=Q3_K", r"fc\.weight=Q3_K", r"blk\..*\.(attn|ffn)_conv_proj\.weight=Q3_K",
+            r"blk\..*\.ffn_(gate|up|down)\.weight=IQ2_XXS", r"selector_(predecessor|successor)\.weight=Q6_K"],
+           "FFN IQ2_XXS with the published importance matrix, attention/fc/conv Q3_K, selectors Q6_K (needs --imatrix)"),
 }
-BPW = {"F32": 32.0, "BF16": 16.0, "Q8_0": 8.5, "Q6_K": 6.5625, "Q5_K": 5.5, "Q4_K": 4.5, "Q3_K": 3.4375, "Q2_K": 2.625}
+IQ_CARDS = {"L3"}                           # cards with an importance-matrix type: require --imatrix
+BPW = {"F32": 32.0, "BF16": 16.0, "Q8_0": 8.5, "Q6_K": 6.5625, "Q5_K": 5.5, "Q4_K": 4.5, "Q3_K": 3.4375, "Q2_K": 2.625, "IQ2_XXS": 2.0625}
 
 
 def sha256(path):
@@ -123,7 +130,8 @@ def main():
     ap.add_argument("--bf16", required=True, help="official DFlash-2 assistant in BF16 (GGUF)")
     ap.add_argument("--llama-quantize", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--cards", default="L1b,L1a,L2b", help="comma-separated subset of " + ",".join(LAYOUTS))
+    ap.add_argument("--cards", default="L1b,L1a,L2b,L3", help="comma-separated subset of " + ",".join(LAYOUTS))
+    ap.add_argument("--imatrix", help="importance matrix for the IQ cards (the published *-imatrix-ffn-onpolicy.dat, or one collected yourself)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     tensors, TYPE_NAMES, SIZES = read_header(a.bf16)
@@ -132,10 +140,15 @@ def main():
     report = {"source": os.path.basename(a.bf16), "source_sha256": sha256(a.bf16), "base_type": BASE_TYPE, "cards": {}}
     for card in a.cards.split(","):
         overrides, what = LAYOUTS[card]
+        if card in IQ_CARDS and not a.imatrix:
+            raise SystemExit(f"{card}: needs --imatrix (FFN IQ2_XXS is calibrated; a blind IQ2_XXS is not the published card)")
         plan = plan_types(tensors, overrides, TYPE_NAMES)
         exp = round(expected_mib(plan, tensors, SIZES, inv), 1)
         out = os.path.join(a.out, f"DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-{card}.gguf")
-        cmd = [a.llama_quantize, "--pure", "--allow-requantize"] + sum([["--tensor-type", o] for o in overrides], []) + [a.bf16, out, BASE_TYPE]
+        cmd = [a.llama_quantize, "--pure", "--allow-requantize"] + sum([["--tensor-type", o] for o in overrides], [])
+        if card in IQ_CARDS:
+            cmd += ["--imatrix", a.imatrix]
+        cmd += [a.bf16, out, BASE_TYPE]
         print(f"{card}: {what}\n  expected tensor bytes {exp} MiB; command: {' '.join(cmd)}")
         if a.dry_run:
             continue

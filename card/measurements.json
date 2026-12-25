@@ -656,5 +656,7357 @@
    "L2b"
   ],
   "best_parity": "L2b"
+ },
+ "v1_1_0": {
+  "sensitivity_map": {
+   "chain_done": true,
+   "time": "2026-12-25 02:44:00",
+   "cards": {
+    "A1": {
+     "group": "attn",
+     "override": "blk\\..*\\.attn_(q|k|v|output)\\.weight=Q3_K",
+     "vram_mib": 1241.9,
+     "size": 1315307168,
+     "sha256": "010aff9c8b5ce215",
+     "valid": true,
+     "draft_vram_mib": 1241.9,
+     "changed_vs_l1b": [
+      "attn"
+     ],
+     "types_as_expected": true
+    },
+    "A2": {
+     "group": "fc",
+     "override": "fc\\.weight=Q3_K",
+     "vram_mib": 1257.0,
+     "size": 1331148448,
+     "sha256": "3f1dac1c5505d45c",
+     "valid": true,
+     "draft_vram_mib": 1257.0,
+     "changed_vs_l1b": [
+      "fc"
+     ],
+     "types_as_expected": true
+    },
+    "A3": {
+     "group": "conv",
+     "override": "blk\\..*\\.(attn|ffn)_conv_proj\\.weight=Q3_K",
+     "vram_mib": 1271.0,
+     "size": 1345858208,
+     "sha256": "a92a85a6741f7d40",
+     "valid": true,
+     "draft_vram_mib": 1271.03,
+     "changed_vs_l1b": [
+      "conv"
+     ],
+     "types_as_expected": true
+    },
+    "A4": {
+     "group": "selectors",
+     "override": "selector_(predecessor|successor)\\.weight=Q6_K",
+     "vram_mib": 1261.2,
+     "size": 1335514016,
+     "sha256": "abff4965011486a3",
+     "valid": true,
+     "draft_vram_mib": 1261.17,
+     "changed_vs_l1b": [
+      "selectors"
+     ],
+     "types_as_expected": true
+    },
+    "A5": {
+     "group": "selectors",
+     "override": "selector_(predecessor|successor)\\.weight=Q5_K",
+     "vram_mib": 1248.1,
+     "size": 1321774752,
+     "sha256": "f678eb7400195f64",
+     "valid": true,
+     "draft_vram_mib": 1248.06,
+     "changed_vs_l1b": [
+      "selectors"
+     ],
+     "types_as_expected": true
+    }
+   },
+   "map": {
+    "l1b": {
+     "group": "FFN Q3_K + selectors Q8_0 (база этапа A)",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": -0.911,
+      "dtau_signs": "3+/5-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 0.926,
+      "ddecode_signs": "5+/3-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.5808383233532934,
+        "dtau": 1.63,
+        "ddecode": 4.53,
+        "pos_arm": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.7603686635944698,
+        "dtau": -1.38,
+        "ddecode": 1.93,
+        "pos_arm": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.206642066420664,
+        "dtau": -4.43,
+        "ddecode": -2.84,
+        "pos_arm": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.4016064257028114,
+        "dtau": -3.37,
+        "ddecode": -1.74,
+        "pos_arm": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.327777777777778,
+        "dtau": -3.89,
+        "ddecode": -2.49,
+        "pos_arm": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 2.812206572769953,
+        "dtau": -0.94,
+        "ddecode": 0.46,
+        "pos_arm": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.239700374531835,
+        "dtau": 4.69,
+        "ddecode": 5.91,
+        "pos_arm": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.396,
+        "dtau": 0.4,
+        "ddecode": 1.65,
+        "pos_arm": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     }
+    },
+    "a1": {
+     "group": "attn Q3_K",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": 2.995,
+      "dtau_signs": "6+/2-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 4.8,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.255434782608696,
+        "dtau": -7.61,
+        "ddecode": -4.05,
+        "pos_arm": [
+         79.9,
+         61.4,
+         46.2,
+         38.0
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.907766990291262,
+        "dtau": 3.88,
+        "ddecode": 7.25,
+        "pos_arm": [
+         72.3,
+         51.9,
+         38.3,
+         28.2
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.405622489959839,
+        "dtau": 4.19,
+        "ddecode": 6.12,
+        "pos_arm": [
+         65.1,
+         39.0,
+         21.7,
+         14.9
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.6228070175438596,
+        "dtau": 5.53,
+        "ddecode": 7.34,
+        "pos_arm": [
+         72.8,
+         43.4,
+         27.6,
+         18.4
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.502923976608187,
+        "dtau": 1.17,
+        "ddecode": 2.11,
+        "pos_arm": [
+         84.8,
+         66.7,
+         53.8,
+         45.0
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 3.0100502512562812,
+        "dtau": 6.03,
+        "ddecode": 6.85,
+        "pos_arm": [
+         74.4,
+         52.3,
+         42.2,
+         32.2
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.538135593220339,
+        "dtau": 18.64,
+        "ddecode": 19.39,
+        "pos_arm": [
+         69.1,
+         41.9,
+         27.5,
+         15.3
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.1985294117647056,
+        "dtau": -7.87,
+        "ddecode": -6.61,
+        "pos_arm": [
+         57.4,
+         31.2,
+         19.5,
+         11.8
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     },
+     "vs_l1b": {
+      "n_pairs": 8,
+      "dtau_mean": 3.982,
+      "dtau_signs": "6+/2-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 3.894,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.5808383233532934,
+        "tau_arm": 3.255434782608696,
+        "dtau": -9.09,
+        "ddecode": -8.2,
+        "pos_arm": [
+         79.9,
+         61.4,
+         46.2,
+         38.0
+        ],
+        "pos_ref": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7603686635944698,
+        "tau_arm": 2.907766990291262,
+        "dtau": 5.34,
+        "ddecode": 5.21,
+        "pos_arm": [
+         72.3,
+         51.9,
+         38.3,
+         28.2
+        ],
+        "pos_ref": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.206642066420664,
+        "tau_arm": 2.405622489959839,
+        "dtau": 9.02,
+        "ddecode": 9.22,
+        "pos_arm": [
+         65.1,
+         39.0,
+         21.7,
+         14.9
+        ],
+        "pos_ref": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.6228070175438596,
+        "dtau": 9.21,
+        "ddecode": 9.24,
+        "pos_arm": [
+         72.8,
+         43.4,
+         27.6,
+         18.4
+        ],
+        "pos_ref": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.327777777777778,
+        "tau_arm": 3.502923976608187,
+        "dtau": 5.26,
+        "ddecode": 4.72,
+        "pos_arm": [
+         84.8,
+         66.7,
+         53.8,
+         45.0
+        ],
+        "pos_ref": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.812206572769953,
+        "tau_arm": 3.0100502512562812,
+        "dtau": 7.04,
+        "ddecode": 6.36,
+        "pos_arm": [
+         74.4,
+         52.3,
+         42.2,
+         32.2
+        ],
+        "pos_ref": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.239700374531835,
+        "tau_arm": 2.538135593220339,
+        "dtau": 13.32,
+        "ddecode": 12.73,
+        "pos_arm": [
+         69.1,
+         41.9,
+         27.5,
+         15.3
+        ],
+        "pos_ref": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.396,
+        "tau_arm": 2.1985294117647056,
+        "dtau": -8.24,
+        "ddecode": -8.13,
+        "pos_arm": [
+         57.4,
+         31.2,
+         19.5,
+         11.8
+        ],
+        "pos_ref": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ]
+       }
+      ]
+     }
+    },
+    "a2": {
+     "group": "fc Q3_K",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": 0.595,
+      "dtau_signs": "4+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 2.356,
+      "ddecode_signs": "5+/3-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.6303030303030304,
+        "dtau": 3.03,
+        "ddecode": 6.07,
+        "pos_arm": [
+         81.8,
+         70.9,
+         58.8,
+         51.5
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.68609865470852,
+        "dtau": -4.04,
+        "ddecode": -0.6,
+        "pos_arm": [
+         69.5,
+         45.7,
+         31.8,
+         21.5
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.2911877394636013,
+        "dtau": -0.77,
+        "ddecode": 1.0,
+        "pos_arm": [
+         62.8,
+         36.0,
+         18.8,
+         11.5
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.5338983050847457,
+        "dtau": 1.95,
+        "ddecode": 3.6,
+        "pos_arm": [
+         69.9,
+         41.9,
+         25.4,
+         16.1
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.720496894409938,
+        "dtau": 7.45,
+        "ddecode": 8.15,
+        "pos_arm": [
+         87.6,
+         73.3,
+         63.4,
+         47.8
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 2.698198198198198,
+        "dtau": -4.95,
+        "ddecode": -3.6,
+        "pos_arm": [
+         64.9,
+         44.1,
+         34.2,
+         26.6
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.3450980392156864,
+        "dtau": 9.62,
+        "ddecode": 10.15,
+        "pos_arm": [
+         65.1,
+         35.7,
+         20.8,
+         12.9
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.206642066420664,
+        "dtau": -7.53,
+        "ddecode": -5.92,
+        "pos_arm": [
+         65.7,
+         30.6,
+         17.3,
+         7.0
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     },
+     "vs_l1b": {
+      "n_pairs": 8,
+      "dtau_mean": 1.574,
+      "dtau_signs": "5+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 1.472,
+      "ddecode_signs": "5+/3-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.5808383233532934,
+        "tau_arm": 3.6303030303030304,
+        "dtau": 1.38,
+        "ddecode": 1.47,
+        "pos_arm": [
+         81.8,
+         70.9,
+         58.8,
+         51.5
+        ],
+        "pos_ref": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7603686635944698,
+        "tau_arm": 2.68609865470852,
+        "dtau": -2.69,
+        "ddecode": -2.49,
+        "pos_arm": [
+         69.5,
+         45.7,
+         31.8,
+         21.5
+        ],
+        "pos_ref": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.206642066420664,
+        "tau_arm": 2.2911877394636013,
+        "dtau": 3.83,
+        "ddecode": 3.95,
+        "pos_arm": [
+         62.8,
+         36.0,
+         18.8,
+         11.5
+        ],
+        "pos_ref": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.5338983050847457,
+        "dtau": 5.51,
+        "ddecode": 5.43,
+        "pos_arm": [
+         69.9,
+         41.9,
+         25.4,
+         16.1
+        ],
+        "pos_ref": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.327777777777778,
+        "tau_arm": 3.720496894409938,
+        "dtau": 11.8,
+        "ddecode": 10.91,
+        "pos_arm": [
+         87.6,
+         73.3,
+         63.4,
+         47.8
+        ],
+        "pos_ref": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.812206572769953,
+        "tau_arm": 2.698198198198198,
+        "dtau": -4.05,
+        "ddecode": -4.05,
+        "pos_arm": [
+         64.9,
+         44.1,
+         34.2,
+         26.6
+        ],
+        "pos_ref": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.239700374531835,
+        "tau_arm": 2.3450980392156864,
+        "dtau": 4.71,
+        "ddecode": 4.01,
+        "pos_arm": [
+         65.1,
+         35.7,
+         20.8,
+         12.9
+        ],
+        "pos_ref": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.396,
+        "tau_arm": 2.206642066420664,
+        "dtau": -7.9,
+        "ddecode": -7.45,
+        "pos_arm": [
+         65.7,
+         30.6,
+         17.3,
+         7.0
+        ],
+        "pos_ref": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ]
+       }
+      ]
+     }
+    },
+    "a3": {
+     "group": "conv_proj Q3_K",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": 4.653,
+      "dtau_signs": "4+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 6.455,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.273224043715847,
+        "dtau": -7.1,
+        "ddecode": -3.95,
+        "pos_arm": [
+         83.6,
+         63.4,
+         47.0,
+         33.3
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 3.056122448979592,
+        "dtau": 9.18,
+        "ddecode": 12.08,
+        "pos_arm": [
+         73.5,
+         56.6,
+         40.8,
+         34.7
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.7227272727272727,
+        "dtau": 17.92,
+        "ddecode": 19.06,
+        "pos_arm": [
+         73.2,
+         46.4,
+         31.4,
+         21.4
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.4650205761316872,
+        "dtau": -0.82,
+        "ddecode": 1.2,
+        "pos_arm": [
+         68.3,
+         41.2,
+         23.0,
+         14.0
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.46242774566474,
+        "dtau": 0.0,
+        "ddecode": 1.92,
+        "pos_arm": [
+         83.2,
+         64.7,
+         55.5,
+         42.8
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 2.9653465346534653,
+        "dtau": 4.46,
+        "ddecode": 4.99,
+        "pos_arm": [
+         68.8,
+         52.5,
+         42.1,
+         33.2
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.5274261603375527,
+        "dtau": 18.14,
+        "ddecode": 19.09,
+        "pos_arm": [
+         68.4,
+         40.5,
+         26.6,
+         17.3
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.2775665399239546,
+        "dtau": -4.56,
+        "ddecode": -2.75,
+        "pos_arm": [
+         63.1,
+         35.0,
+         19.0,
+         10.6
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     },
+     "vs_l1b": {
+      "n_pairs": 8,
+      "dtau_mean": 5.695,
+      "dtau_signs": "6+/2-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 5.565,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.5808383233532934,
+        "tau_arm": 3.273224043715847,
+        "dtau": -8.59,
+        "ddecode": -8.11,
+        "pos_arm": [
+         83.6,
+         63.4,
+         47.0,
+         33.3
+        ],
+        "pos_ref": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7603686635944698,
+        "tau_arm": 3.056122448979592,
+        "dtau": 10.71,
+        "ddecode": 9.95,
+        "pos_arm": [
+         73.5,
+         56.6,
+         40.8,
+         34.7
+        ],
+        "pos_ref": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.206642066420664,
+        "tau_arm": 2.7227272727272727,
+        "dtau": 23.39,
+        "ddecode": 22.55,
+        "pos_arm": [
+         73.2,
+         46.4,
+         31.4,
+         21.4
+        ],
+        "pos_ref": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.4650205761316872,
+        "dtau": 2.64,
+        "ddecode": 2.99,
+        "pos_arm": [
+         68.3,
+         41.2,
+         23.0,
+         14.0
+        ],
+        "pos_ref": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.327777777777778,
+        "tau_arm": 3.46242774566474,
+        "dtau": 4.05,
+        "ddecode": 4.52,
+        "pos_arm": [
+         83.2,
+         64.7,
+         55.5,
+         42.8
+        ],
+        "pos_ref": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.812206572769953,
+        "tau_arm": 2.9653465346534653,
+        "dtau": 5.45,
+        "ddecode": 4.51,
+        "pos_arm": [
+         68.8,
+         52.5,
+         42.1,
+         33.2
+        ],
+        "pos_ref": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.239700374531835,
+        "tau_arm": 2.5274261603375527,
+        "dtau": 12.85,
+        "ddecode": 12.45,
+        "pos_arm": [
+         68.4,
+         40.5,
+         26.6,
+         17.3
+        ],
+        "pos_ref": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.396,
+        "tau_arm": 2.2775665399239546,
+        "dtau": -4.94,
+        "ddecode": -4.34,
+        "pos_arm": [
+         63.1,
+         35.0,
+         19.0,
+         10.6
+        ],
+        "pos_ref": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ]
+       }
+      ]
+     }
+    },
+    "a4": {
+     "group": "selectors Q6_K",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": 1.336,
+      "dtau_signs": "5+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 3.27,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.5384615384615383,
+        "dtau": 0.42,
+        "ddecode": 3.56,
+        "pos_arm": [
+         81.1,
+         69.2,
+         57.4,
+         46.2
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.7351598173515983,
+        "dtau": -2.28,
+        "ddecode": 1.33,
+        "pos_arm": [
+         68.0,
+         48.4,
+         32.9,
+         24.2
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.3490196078431373,
+        "dtau": 1.74,
+        "ddecode": 3.7,
+        "pos_arm": [
+         65.5,
+         38.4,
+         19.6,
+         11.4
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.570815450643777,
+        "dtau": 3.43,
+        "ddecode": 5.07,
+        "pos_arm": [
+         70.0,
+         43.8,
+         26.6,
+         16.7
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.2204301075268815,
+        "dtau": -6.99,
+        "ddecode": -5.08,
+        "pos_arm": [
+         76.9,
+         62.4,
+         50.0,
+         32.8
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 2.6343612334801763,
+        "dtau": -7.2,
+        "ddecode": -5.92,
+        "pos_arm": [
+         68.3,
+         44.1,
+         30.8,
+         20.3
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.5338983050847457,
+        "dtau": 18.45,
+        "ddecode": 19.09,
+        "pos_arm": [
+         68.6,
+         42.4,
+         28.0,
+         14.4
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.4609053497942384,
+        "dtau": 3.12,
+        "ddecode": 4.41,
+        "pos_arm": [
+         66.3,
+         39.5,
+         25.5,
+         14.8
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     },
+     "vs_l1b": {
+      "n_pairs": 8,
+      "dtau_mean": 2.214,
+      "dtau_signs": "4+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 2.288,
+      "ddecode_signs": "4+/4-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.5808383233532934,
+        "tau_arm": 3.5384615384615383,
+        "dtau": -1.18,
+        "ddecode": -0.92,
+        "pos_arm": [
+         81.1,
+         69.2,
+         57.4,
+         46.2
+        ],
+        "pos_ref": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7603686635944698,
+        "tau_arm": 2.7351598173515983,
+        "dtau": -0.91,
+        "ddecode": -0.59,
+        "pos_arm": [
+         68.0,
+         48.4,
+         32.9,
+         24.2
+        ],
+        "pos_ref": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.206642066420664,
+        "tau_arm": 2.3490196078431373,
+        "dtau": 6.45,
+        "ddecode": 6.73,
+        "pos_arm": [
+         65.5,
+         38.4,
+         19.6,
+         11.4
+        ],
+        "pos_ref": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.570815450643777,
+        "dtau": 7.05,
+        "ddecode": 6.93,
+        "pos_arm": [
+         70.0,
+         43.8,
+         26.6,
+         16.7
+        ],
+        "pos_ref": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.327777777777778,
+        "tau_arm": 3.2204301075268815,
+        "dtau": -3.23,
+        "ddecode": -2.65,
+        "pos_arm": [
+         76.9,
+         62.4,
+         50.0,
+         32.8
+        ],
+        "pos_ref": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.812206572769953,
+        "tau_arm": 2.6343612334801763,
+        "dtau": -6.32,
+        "ddecode": -6.36,
+        "pos_arm": [
+         68.3,
+         44.1,
+         30.8,
+         20.3
+        ],
+        "pos_ref": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.239700374531835,
+        "tau_arm": 2.5338983050847457,
+        "dtau": 13.14,
+        "ddecode": 12.45,
+        "pos_arm": [
+         68.6,
+         42.4,
+         28.0,
+         14.4
+        ],
+        "pos_ref": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.396,
+        "tau_arm": 2.4609053497942384,
+        "dtau": 2.71,
+        "ddecode": 2.71,
+        "pos_arm": [
+         66.3,
+         39.5,
+         25.5,
+         14.8
+        ],
+        "pos_ref": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ]
+       }
+      ]
+     }
+    },
+    "a5": {
+     "group": "selectors Q5_K",
+     "vs_b0": {
+      "n_pairs": 8,
+      "dtau_mean": 1.164,
+      "dtau_signs": "4+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 3.357,
+      "ddecode_signs": "7+/1-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.544378698224852,
+        "dtau": 0.59,
+        "ddecode": 4.05,
+        "pos_arm": [
+         85.8,
+         69.8,
+         55.6,
+         43.2
+        ],
+        "pos_ref": [
+         84.1,
+         65.9,
+         57.1,
+         45.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.8476190476190477,
+        "dtau": 1.73,
+        "ddecode": 5.8,
+        "pos_arm": [
+         66.7,
+         49.0,
+         38.1,
+         31.0
+        ],
+        "pos_ref": [
+         67.8,
+         48.6,
+         36.9,
+         26.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.308880308880309,
+        "dtau": 0.0,
+        "ddecode": 2.13,
+        "pos_arm": [
+         68.0,
+         33.2,
+         18.9,
+         10.8
+        ],
+        "pos_ref": [
+         65.6,
+         34.7,
+         19.3,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4854771784232366,
+        "tau_arm": 2.4650205761316872,
+        "dtau": -0.82,
+        "ddecode": 1.87,
+        "pos_arm": [
+         67.9,
+         41.2,
+         23.0,
+         14.4
+        ],
+        "pos_ref": [
+         69.3,
+         41.9,
+         22.8,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.46242774566474,
+        "tau_arm": 3.291208791208791,
+        "dtau": -4.95,
+        "ddecode": -3.16,
+        "pos_arm": [
+         81.9,
+         63.7,
+         45.1,
+         38.5
+        ],
+        "pos_ref": [
+         82.7,
+         63.6,
+         54.9,
+         45.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.838862559241706,
+        "tau_arm": 2.8254716981132075,
+        "dtau": -0.47,
+        "ddecode": 0.58,
+        "pos_arm": [
+         68.9,
+         49.5,
+         38.2,
+         25.9
+        ],
+        "pos_ref": [
+         74.4,
+         49.3,
+         34.6,
+         25.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.1392857142857142,
+        "tau_arm": 2.286259541984733,
+        "dtau": 6.87,
+        "ddecode": 7.88,
+        "pos_arm": [
+         64.1,
+         34.0,
+         18.7,
+         11.8
+        ],
+        "pos_ref": [
+         64.3,
+         28.2,
+         13.2,
+         8.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3864541832669324,
+        "tau_arm": 2.538135593220339,
+        "dtau": 6.36,
+        "ddecode": 7.71,
+        "pos_arm": [
+         71.2,
+         42.4,
+         26.3,
+         14.0
+        ],
+        "pos_ref": [
+         67.3,
+         37.5,
+         20.7,
+         13.1
+        ]
+       }
+      ]
+     },
+     "vs_l1b": {
+      "n_pairs": 8,
+      "dtau_mean": 2.099,
+      "dtau_signs": "6+/2-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 2.421,
+      "ddecode_signs": "6+/2-",
+      "ddecode_verdict": "NOISE",
+      "class_vs_l1b": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.5808383233532934,
+        "tau_arm": 3.544378698224852,
+        "dtau": -1.02,
+        "ddecode": -0.46,
+        "pos_arm": [
+         85.8,
+         69.8,
+         55.6,
+         43.2
+        ],
+        "pos_ref": [
+         84.4,
+         68.9,
+         56.9,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7603686635944698,
+        "tau_arm": 2.8476190476190477,
+        "dtau": 3.16,
+        "ddecode": 3.79,
+        "pos_arm": [
+         66.7,
+         49.0,
+         38.1,
+         31.0
+        ],
+        "pos_ref": [
+         65.0,
+         48.8,
+         35.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.206642066420664,
+        "tau_arm": 2.308880308880309,
+        "dtau": 4.63,
+        "ddecode": 5.12,
+        "pos_arm": [
+         68.0,
+         33.2,
+         18.9,
+         10.8
+        ],
+        "pos_ref": [
+         60.1,
+         31.7,
+         18.1,
+         10.7
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.4650205761316872,
+        "dtau": 2.64,
+        "ddecode": 3.67,
+        "pos_arm": [
+         67.9,
+         41.2,
+         23.0,
+         14.4
+        ],
+        "pos_ref": [
+         71.1,
+         34.5,
+         20.1,
+         14.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.327777777777778,
+        "tau_arm": 3.291208791208791,
+        "dtau": -1.1,
+        "ddecode": -0.69,
+        "pos_arm": [
+         81.9,
+         63.7,
+         45.1,
+         38.5
+        ],
+        "pos_ref": [
+         83.9,
+         62.8,
+         47.8,
+         38.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.812206572769953,
+        "tau_arm": 2.8254716981132075,
+        "dtau": 0.47,
+        "ddecode": 0.12,
+        "pos_arm": [
+         68.9,
+         49.5,
+         38.2,
+         25.9
+        ],
+        "pos_ref": [
+         67.6,
+         48.4,
+         38.0,
+         27.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.239700374531835,
+        "tau_arm": 2.286259541984733,
+        "dtau": 2.08,
+        "ddecode": 1.86,
+        "pos_arm": [
+         64.1,
+         34.0,
+         18.7,
+         11.8
+        ],
+        "pos_ref": [
+         61.4,
+         32.6,
+         18.7,
+         11.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.396,
+        "tau_arm": 2.538135593220339,
+        "dtau": 5.93,
+        "ddecode": 5.96,
+        "pos_arm": [
+         71.2,
+         42.4,
+         26.3,
+         14.0
+        ],
+        "pos_ref": [
+         60.0,
+         40.4,
+         24.8,
+         14.4
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "per_position_accept": {
+    "b0": [
+     71.938,
+     46.212,
+     32.438,
+     23.7
+    ],
+    "l1b": [
+     69.188,
+     46.013,
+     32.425,
+     23.925
+    ],
+    "a1": [
+     71.975,
+     48.475,
+     34.6,
+     25.475
+    ],
+    "a2": [
+     70.912,
+     47.275,
+     33.812,
+     24.363
+    ],
+    "a3": [
+     72.763,
+     50.038,
+     35.675,
+     25.913
+    ],
+    "a4": [
+     70.588,
+     48.525,
+     33.85,
+     22.6
+    ],
+    "a5": [
+     71.812,
+     47.85,
+     32.987,
+     23.7
+    ]
+   },
+   "parity_groups": [
+    "fc Q3_K",
+    "selectors Q5_K",
+    "selectors Q6_K"
+   ],
+   "verdict": "V1A_MAP_OK"
+  },
+  "ffn_curve": {
+   "chain_done": true,
+   "time": "2026-12-25 03:45:32",
+   "prefix": "v4-",
+   "ref": "l1b",
+   "map": {
+    "b0": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 0.0,
+      "dtau_signs": "0+/0-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 0.0,
+      "ddecode_signs": "0+/0-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.422857142857143,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 2.9653465346534653,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.995,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.3450980392156864,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.186131386861314,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.611353711790393,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.502923976608187,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.1693121693121693,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.8798076923076925,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.2911877394636013,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.5274261603375527,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.243445692883895,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     }
+    },
+    "l1b": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 3.492,
+      "dtau_signs": "7+/5-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 5.201,
+      "ddecode_signs": "9+/3-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.6748466257668713,
+        "dtau": 7.36,
+        "ddecode": 9.29,
+        "pos_arm": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.422857142857143,
+        "dtau": 15.43,
+        "ddecode": 17.04,
+        "pos_arm": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.936274509803922,
+        "dtau": -1.96,
+        "ddecode": 0.33,
+        "pos_arm": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.425101214574899,
+        "dtau": 3.41,
+        "ddecode": 5.57,
+        "pos_arm": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.434959349593496,
+        "dtau": 11.38,
+        "ddecode": 12.69,
+        "pos_arm": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.4958333333333336,
+        "dtau": -4.42,
+        "ddecode": -2.15,
+        "pos_arm": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.1473684210526316,
+        "dtau": -10.15,
+        "ddecode": -8.41,
+        "pos_arm": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 2.921951219512195,
+        "dtau": -7.8,
+        "ddecode": -6.07,
+        "pos_arm": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 3.1036269430051813,
+        "dtau": 7.77,
+        "ddecode": 9.26,
+        "pos_arm": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.308880308880309,
+        "dtau": 0.77,
+        "ddecode": 1.84,
+        "pos_arm": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.4958333333333336,
+        "dtau": -1.25,
+        "ddecode": 0.39,
+        "pos_arm": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.7227272727272727,
+        "dtau": 21.36,
+        "ddecode": 22.63,
+        "pos_arm": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     }
+    },
+    "f3-u": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 3.475,
+      "dtau_signs": "8+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 4.361,
+      "ddecode_signs": "8+/4-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.5654761904761907,
+        "dtau": 4.17,
+        "ddecode": 5.77,
+        "pos_arm": [
+         88.1,
+         69.0,
+         53.6,
+         45.8
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.384180790960452,
+        "dtau": 14.12,
+        "ddecode": 14.8,
+        "pos_arm": [
+         84.2,
+         65.0,
+         50.8,
+         38.4
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 3.0100502512562812,
+        "dtau": 0.5,
+        "ddecode": 2.45,
+        "pos_arm": [
+         71.9,
+         52.3,
+         43.2,
+         33.7
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.548936170212766,
+        "dtau": 8.69,
+        "ddecode": 9.75,
+        "pos_arm": [
+         72.8,
+         42.1,
+         25.5,
+         14.5
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.434959349593496,
+        "dtau": 11.38,
+        "ddecode": 12.09,
+        "pos_arm": [
+         67.5,
+         40.2,
+         23.6,
+         12.2
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.7227272727272727,
+        "dtau": 4.26,
+        "ddecode": 5.32,
+        "pos_arm": [
+         73.2,
+         48.6,
+         29.5,
+         20.9
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.082474226804124,
+        "dtau": -12.0,
+        "ddecode": -11.44,
+        "pos_arm": [
+         76.3,
+         58.8,
+         41.2,
+         32.0
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.1197916666666665,
+        "dtau": -1.56,
+        "ddecode": -0.94,
+        "pos_arm": [
+         76.6,
+         59.4,
+         45.8,
+         30.2
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.6228070175438596,
+        "dtau": -8.92,
+        "ddecode": -8.0,
+        "pos_arm": [
+         62.7,
+         43.0,
+         31.6,
+         25.0
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.367588932806324,
+        "dtau": 3.33,
+        "ddecode": 4.1,
+        "pos_arm": [
+         68.4,
+         37.5,
+         20.6,
+         10.3
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.440816326530612,
+        "dtau": -3.43,
+        "ddecode": -2.59,
+        "pos_arm": [
+         70.2,
+         38.0,
+         21.6,
+         14.3
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.7181818181818183,
+        "dtau": 21.16,
+        "ddecode": 21.02,
+        "pos_arm": [
+         73.2,
+         47.7,
+         29.5,
+         21.4
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": 0.166,
+      "dtau_signs": "5+/6-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -0.638,
+      "ddecode_signs": "5+/7-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.5654761904761907,
+        "dtau": -2.98,
+        "ddecode": -3.22,
+        "pos_arm": [
+         88.1,
+         69.0,
+         53.6,
+         45.8
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.384180790960452,
+        "dtau": -1.13,
+        "ddecode": -1.92,
+        "pos_arm": [
+         84.2,
+         65.0,
+         50.8,
+         38.4
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 3.0100502512562812,
+        "dtau": 2.51,
+        "ddecode": 2.11,
+        "pos_arm": [
+         71.9,
+         52.3,
+         43.2,
+         33.7
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.548936170212766,
+        "dtau": 5.11,
+        "ddecode": 3.96,
+        "pos_arm": [
+         72.8,
+         42.1,
+         25.5,
+         14.5
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.434959349593496,
+        "dtau": 0.0,
+        "ddecode": -0.53,
+        "pos_arm": [
+         67.5,
+         40.2,
+         23.6,
+         12.2
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.7227272727272727,
+        "dtau": 9.09,
+        "ddecode": 7.63,
+        "pos_arm": [
+         73.2,
+         48.6,
+         29.5,
+         20.9
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.082474226804124,
+        "dtau": -2.06,
+        "ddecode": -3.3,
+        "pos_arm": [
+         76.3,
+         58.8,
+         41.2,
+         32.0
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 3.1197916666666665,
+        "dtau": 6.77,
+        "ddecode": 5.46,
+        "pos_arm": [
+         76.6,
+         59.4,
+         45.8,
+         30.2
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.6228070175438596,
+        "dtau": -15.49,
+        "ddecode": -15.79,
+        "pos_arm": [
+         62.7,
+         43.0,
+         31.6,
+         25.0
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.367588932806324,
+        "dtau": 2.54,
+        "ddecode": 2.22,
+        "pos_arm": [
+         68.4,
+         37.5,
+         20.6,
+         10.3
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.440816326530612,
+        "dtau": -2.2,
+        "ddecode": -2.97,
+        "pos_arm": [
+         70.2,
+         38.0,
+         21.6,
+         14.3
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.7181818181818183,
+        "dtau": -0.17,
+        "ddecode": -1.31,
+        "pos_arm": [
+         73.2,
+         47.7,
+         29.5,
+         21.4
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    },
+    "f3-s": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 0.901,
+      "dtau_signs": "6+/6-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 1.837,
+      "ddecode_signs": "6+/6-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.668711656441718,
+        "dtau": 7.18,
+        "ddecode": 8.5,
+        "pos_arm": [
+         86.5,
+         71.8,
+         59.5,
+         49.1
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 2.893719806763285,
+        "dtau": -2.42,
+        "ddecode": -0.78,
+        "pos_arm": [
+         73.9,
+         54.1,
+         35.7,
+         25.6
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.650442477876106,
+        "dtau": -11.5,
+        "ddecode": -9.24,
+        "pos_arm": [
+         63.7,
+         44.7,
+         31.9,
+         24.8
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.440816326530612,
+        "dtau": 4.08,
+        "ddecode": 5.29,
+        "pos_arm": [
+         68.2,
+         40.8,
+         21.2,
+         13.9
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.2481203007518795,
+        "dtau": 2.84,
+        "ddecode": 3.58,
+        "pos_arm": [
+         61.7,
+         34.6,
+         19.5,
+         9.0
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.3450980392156864,
+        "dtau": -10.2,
+        "ddecode": -9.24,
+        "pos_arm": [
+         66.3,
+         41.2,
+         18.4,
+         8.6
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.442528735632184,
+        "dtau": -1.72,
+        "ddecode": -0.66,
+        "pos_arm": [
+         82.8,
+         66.1,
+         53.4,
+         42.0
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.6303030303030304,
+        "dtau": 14.55,
+        "ddecode": 14.64,
+        "pos_arm": [
+         85.5,
+         72.1,
+         58.8,
+         46.7
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.7990654205607477,
+        "dtau": -2.8,
+        "ddecode": -2.06,
+        "pos_arm": [
+         68.2,
+         46.7,
+         36.0,
+         29.0
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.4016064257028114,
+        "dtau": 4.82,
+        "ddecode": 4.81,
+        "pos_arm": [
+         66.7,
+         41.4,
+         21.3,
+         10.8
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.3824701195219125,
+        "dtau": -5.74,
+        "ddecode": -5.05,
+        "pos_arm": [
+         65.3,
+         38.2,
+         21.9,
+         12.7
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.506276150627615,
+        "dtau": 11.72,
+        "ddecode": 12.26,
+        "pos_arm": [
+         69.9,
+         41.0,
+         25.5,
+         14.2
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": -1.923,
+      "dtau_signs": "4+/8-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -2.656,
+      "ddecode_signs": "3+/9-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.668711656441718,
+        "dtau": -0.17,
+        "ddecode": -0.72,
+        "pos_arm": [
+         86.5,
+         71.8,
+         59.5,
+         49.1
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 2.893719806763285,
+        "dtau": -15.46,
+        "ddecode": -15.23,
+        "pos_arm": [
+         73.9,
+         54.1,
+         35.7,
+         25.6
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 2.650442477876106,
+        "dtau": -9.73,
+        "ddecode": -9.54,
+        "pos_arm": [
+         63.7,
+         44.7,
+         31.9,
+         24.8
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.440816326530612,
+        "dtau": 0.65,
+        "ddecode": -0.26,
+        "pos_arm": [
+         68.2,
+         40.8,
+         21.2,
+         13.9
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.2481203007518795,
+        "dtau": -7.67,
+        "ddecode": -8.08,
+        "pos_arm": [
+         61.7,
+         34.6,
+         19.5,
+         9.0
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.3450980392156864,
+        "dtau": -6.04,
+        "ddecode": -7.24,
+        "pos_arm": [
+         66.3,
+         41.2,
+         18.4,
+         8.6
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.442528735632184,
+        "dtau": 9.38,
+        "ddecode": 8.46,
+        "pos_arm": [
+         82.8,
+         66.1,
+         53.4,
+         42.0
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 3.6303030303030304,
+        "dtau": 24.24,
+        "ddecode": 22.05,
+        "pos_arm": [
+         85.5,
+         72.1,
+         58.8,
+         46.7
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.7990654205607477,
+        "dtau": -9.81,
+        "ddecode": -10.36,
+        "pos_arm": [
+         68.2,
+         46.7,
+         36.0,
+         29.0
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.4016064257028114,
+        "dtau": 4.02,
+        "ddecode": 2.92,
+        "pos_arm": [
+         66.7,
+         41.4,
+         21.3,
+         10.8
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.3824701195219125,
+        "dtau": -4.54,
+        "ddecode": -5.42,
+        "pos_arm": [
+         65.3,
+         38.2,
+         21.9,
+         12.7
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.506276150627615,
+        "dtau": -7.95,
+        "ddecode": -8.45,
+        "pos_arm": [
+         69.9,
+         41.0,
+         25.5,
+         14.2
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    },
+    "f2x-u": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 3.356,
+      "dtau_signs": "9+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 4.325,
+      "ddecode_signs": "10+/2-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.5176470588235293,
+        "dtau": 2.77,
+        "ddecode": 4.01,
+        "pos_arm": [
+         78.8,
+         68.2,
+         57.6,
+         47.1
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.291208791208791,
+        "dtau": 10.99,
+        "ddecode": 11.88,
+        "pos_arm": [
+         76.4,
+         62.1,
+         48.9,
+         41.8
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.9800995024875623,
+        "dtau": -0.5,
+        "ddecode": 1.45,
+        "pos_arm": [
+         68.2,
+         54.2,
+         42.3,
+         33.3
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.502092050209205,
+        "dtau": 6.69,
+        "ddecode": 7.66,
+        "pos_arm": [
+         68.6,
+         41.0,
+         23.4,
+         17.2
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.286259541984733,
+        "dtau": 4.58,
+        "ddecode": 5.52,
+        "pos_arm": [
+         62.6,
+         34.7,
+         19.8,
+         11.5
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.7104072398190047,
+        "dtau": 3.79,
+        "ddecode": 5.06,
+        "pos_arm": [
+         75.1,
+         45.2,
+         30.8,
+         19.9
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.397727272727273,
+        "dtau": -3.0,
+        "ddecode": -1.89,
+        "pos_arm": [
+         81.2,
+         68.8,
+         49.4,
+         40.3
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.384180790960452,
+        "dtau": 6.78,
+        "ddecode": 7.64,
+        "pos_arm": [
+         80.8,
+         65.0,
+         50.3,
+         42.4
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.9800995024875623,
+        "dtau": 3.48,
+        "ddecode": 4.11,
+        "pos_arm": [
+         72.6,
+         52.7,
+         40.8,
+         31.8
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.4916666666666667,
+        "dtau": 8.75,
+        "ddecode": 9.34,
+        "pos_arm": [
+         66.7,
+         42.1,
+         24.2,
+         16.2
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.3864541832669324,
+        "dtau": -5.58,
+        "ddecode": -4.92,
+        "pos_arm": [
+         68.9,
+         36.7,
+         20.7,
+         12.4
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.2775665399239546,
+        "dtau": 1.52,
+        "ddecode": 2.04,
+        "pos_arm": [
+         65.0,
+         34.6,
+         19.8,
+         8.4
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": 0.5,
+      "dtau_signs": "6+/6-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -0.238,
+      "ddecode_signs": "6+/6-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.5176470588235293,
+        "dtau": -4.28,
+        "ddecode": -4.83,
+        "pos_arm": [
+         78.8,
+         68.2,
+         57.6,
+         47.1
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.291208791208791,
+        "dtau": -3.85,
+        "ddecode": -4.41,
+        "pos_arm": [
+         76.4,
+         62.1,
+         48.9,
+         41.8
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 2.9800995024875623,
+        "dtau": 1.49,
+        "ddecode": 1.11,
+        "pos_arm": [
+         68.2,
+         54.2,
+         42.3,
+         33.3
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.502092050209205,
+        "dtau": 3.17,
+        "ddecode": 1.98,
+        "pos_arm": [
+         68.6,
+         41.0,
+         23.4,
+         17.2
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.286259541984733,
+        "dtau": -6.11,
+        "ddecode": -6.36,
+        "pos_arm": [
+         62.6,
+         34.7,
+         19.8,
+         11.5
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.7104072398190047,
+        "dtau": 8.6,
+        "ddecode": 7.37,
+        "pos_arm": [
+         75.1,
+         45.2,
+         30.8,
+         19.9
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.397727272727273,
+        "dtau": 7.95,
+        "ddecode": 7.12,
+        "pos_arm": [
+         81.2,
+         68.8,
+         49.4,
+         40.3
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 3.384180790960452,
+        "dtau": 15.82,
+        "ddecode": 14.59,
+        "pos_arm": [
+         80.8,
+         65.0,
+         50.3,
+         42.4
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.9800995024875623,
+        "dtau": -3.98,
+        "ddecode": -4.71,
+        "pos_arm": [
+         72.6,
+         52.7,
+         40.8,
+         31.8
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.4916666666666667,
+        "dtau": 7.92,
+        "ddecode": 7.36,
+        "pos_arm": [
+         66.7,
+         42.1,
+         24.2,
+         16.2
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.3864541832669324,
+        "dtau": -4.38,
+        "ddecode": -5.29,
+        "pos_arm": [
+         68.9,
+         36.7,
+         20.7,
+         12.4
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.2775665399239546,
+        "dtau": -16.35,
+        "ddecode": -16.79,
+        "pos_arm": [
+         65.0,
+         34.6,
+         19.8,
+         8.4
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    },
+    "f2x-s": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 3.458,
+      "dtau_signs": "8+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 4.504,
+      "ddecode_signs": "8+/4-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.586826347305389,
+        "dtau": 4.79,
+        "ddecode": 6.06,
+        "pos_arm": [
+         84.4,
+         71.9,
+         58.1,
+         44.3
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.378531073446328,
+        "dtau": 13.93,
+        "ddecode": 14.57,
+        "pos_arm": [
+         80.8,
+         65.0,
+         50.3,
+         41.8
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 3.056122448979592,
+        "dtau": 2.04,
+        "ddecode": 4.01,
+        "pos_arm": [
+         71.9,
+         57.1,
+         41.8,
+         34.7
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.3543307086614176,
+        "dtau": 0.39,
+        "ddecode": 1.81,
+        "pos_arm": [
+         63.0,
+         37.4,
+         21.7,
+         13.4
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.502092050209205,
+        "dtau": 14.45,
+        "ddecode": 14.93,
+        "pos_arm": [
+         70.3,
+         39.3,
+         24.3,
+         16.3
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.523206751054852,
+        "dtau": -3.38,
+        "ddecode": -1.9,
+        "pos_arm": [
+         66.2,
+         42.2,
+         27.0,
+         16.9
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.255434782608696,
+        "dtau": -7.07,
+        "ddecode": -5.67,
+        "pos_arm": [
+         77.7,
+         64.1,
+         47.8,
+         35.9
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.025252525252525,
+        "dtau": -4.55,
+        "ddecode": -3.56,
+        "pos_arm": [
+         77.8,
+         54.5,
+         40.9,
+         29.3
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.7990654205607477,
+        "dtau": -2.8,
+        "ddecode": -1.94,
+        "pos_arm": [
+         71.5,
+         46.7,
+         35.5,
+         26.2
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.5274261603375527,
+        "dtau": 10.31,
+        "ddecode": 10.75,
+        "pos_arm": [
+         73.4,
+         43.0,
+         22.4,
+         13.9
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.6936936936936937,
+        "dtau": 6.58,
+        "ddecode": 7.25,
+        "pos_arm": [
+         74.3,
+         44.1,
+         30.2,
+         20.7
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.396,
+        "dtau": 6.8,
+        "ddecode": 7.74,
+        "pos_arm": [
+         70.8,
+         39.2,
+         18.8,
+         10.8
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": 0.323,
+      "dtau_signs": "7+/5-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -0.321,
+      "ddecode_signs": "7+/5-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.586826347305389,
+        "dtau": -2.4,
+        "ddecode": -2.95,
+        "pos_arm": [
+         84.4,
+         71.9,
+         58.1,
+         44.3
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.378531073446328,
+        "dtau": -1.3,
+        "ddecode": -2.11,
+        "pos_arm": [
+         80.8,
+         65.0,
+         50.3,
+         41.8
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 3.056122448979592,
+        "dtau": 4.08,
+        "ddecode": 3.66,
+        "pos_arm": [
+         71.9,
+         57.1,
+         41.8,
+         34.7
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.3543307086614176,
+        "dtau": -2.92,
+        "ddecode": -3.56,
+        "pos_arm": [
+         63.0,
+         37.4,
+         21.7,
+         13.4
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.502092050209205,
+        "dtau": 2.76,
+        "ddecode": 1.99,
+        "pos_arm": [
+         70.3,
+         39.3,
+         24.3,
+         16.3
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.523206751054852,
+        "dtau": 1.1,
+        "ddecode": 0.26,
+        "pos_arm": [
+         66.2,
+         42.2,
+         27.0,
+         16.9
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.255434782608696,
+        "dtau": 3.43,
+        "ddecode": 2.99,
+        "pos_arm": [
+         77.7,
+         64.1,
+         47.8,
+         35.9
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 3.025252525252525,
+        "dtau": 3.54,
+        "ddecode": 2.67,
+        "pos_arm": [
+         77.8,
+         54.5,
+         40.9,
+         29.3
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.7990654205607477,
+        "dtau": -9.81,
+        "ddecode": -10.25,
+        "pos_arm": [
+         71.5,
+         46.7,
+         35.5,
+         26.2
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.5274261603375527,
+        "dtau": 9.47,
+        "ddecode": 8.75,
+        "pos_arm": [
+         73.4,
+         43.0,
+         22.4,
+         13.9
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.6936936936936937,
+        "dtau": 7.93,
+        "ddecode": 6.84,
+        "pos_arm": [
+         74.3,
+         44.1,
+         30.2,
+         20.7
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.396,
+        "dtau": -12.0,
+        "ddecode": -12.14,
+        "pos_arm": [
+         70.8,
+         39.2,
+         18.8,
+         10.8
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    },
+    "f2xx-u": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 4.709,
+      "dtau_signs": "7+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 6.103,
+      "ddecode_signs": "8+/4-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.291208791208791,
+        "dtau": -3.85,
+        "ddecode": -0.98,
+        "pos_arm": [
+         79.7,
+         61.5,
+         50.5,
+         37.4
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.1693121693121693,
+        "dtau": 6.88,
+        "ddecode": 8.52,
+        "pos_arm": [
+         81.5,
+         57.7,
+         45.5,
+         32.3
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.838862559241706,
+        "dtau": -5.21,
+        "ddecode": -3.01,
+        "pos_arm": [
+         67.8,
+         51.2,
+         35.5,
+         29.4
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.5930735930735933,
+        "dtau": 10.57,
+        "ddecode": 12.4,
+        "pos_arm": [
+         73.6,
+         45.0,
+         24.2,
+         16.5
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.502092050209205,
+        "dtau": 14.45,
+        "ddecode": 15.52,
+        "pos_arm": [
+         67.4,
+         41.0,
+         25.5,
+         16.3
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.4609053497942384,
+        "dtau": -5.76,
+        "ddecode": -3.92,
+        "pos_arm": [
+         65.0,
+         39.9,
+         24.3,
+         16.9
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.502923976608187,
+        "dtau": 0.0,
+        "ddecode": 1.51,
+        "pos_arm": [
+         84.8,
+         67.3,
+         55.0,
+         43.3
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 3.4767441860465116,
+        "dtau": 9.7,
+        "ddecode": 10.36,
+        "pos_arm": [
+         81.4,
+         65.7,
+         54.1,
+         46.5
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.773148148148148,
+        "dtau": -3.7,
+        "ddecode": -2.63,
+        "pos_arm": [
+         69.0,
+         46.8,
+         35.6,
+         25.9
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.669642857142857,
+        "dtau": 16.52,
+        "ddecode": 16.69,
+        "pos_arm": [
+         73.7,
+         44.2,
+         29.9,
+         19.2
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.6936936936936937,
+        "dtau": 6.58,
+        "ddecode": 7.38,
+        "pos_arm": [
+         72.5,
+         44.6,
+         31.5,
+         20.7
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.475206611570248,
+        "dtau": 10.33,
+        "ddecode": 11.39,
+        "pos_arm": [
+         69.0,
+         42.1,
+         24.4,
+         12.0
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": 1.768,
+      "dtau_signs": "6+/6-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 1.416,
+      "ddecode_signs": "6+/6-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.291208791208791,
+        "dtau": -10.44,
+        "ddecode": -9.39,
+        "pos_arm": [
+         79.7,
+         61.5,
+         50.5,
+         37.4
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.1693121693121693,
+        "dtau": -7.41,
+        "ddecode": -7.28,
+        "pos_arm": [
+         81.5,
+         57.7,
+         45.5,
+         32.3
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 2.838862559241706,
+        "dtau": -3.32,
+        "ddecode": -3.33,
+        "pos_arm": [
+         67.8,
+         51.2,
+         35.5,
+         29.4
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.5930735930735933,
+        "dtau": 6.93,
+        "ddecode": 6.46,
+        "pos_arm": [
+         73.6,
+         45.0,
+         24.2,
+         16.5
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.502092050209205,
+        "dtau": 2.76,
+        "ddecode": 2.52,
+        "pos_arm": [
+         67.4,
+         41.0,
+         25.5,
+         16.3
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.4609053497942384,
+        "dtau": -1.4,
+        "ddecode": -1.81,
+        "pos_arm": [
+         65.0,
+         39.9,
+         24.3,
+         16.9
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.502923976608187,
+        "dtau": 11.3,
+        "ddecode": 10.84,
+        "pos_arm": [
+         84.8,
+         67.3,
+         55.0,
+         43.3
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 3.4767441860465116,
+        "dtau": 18.99,
+        "ddecode": 17.48,
+        "pos_arm": [
+         81.4,
+         65.7,
+         54.1,
+         46.5
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.773148148148148,
+        "dtau": -10.65,
+        "ddecode": -10.88,
+        "pos_arm": [
+         69.0,
+         46.8,
+         35.6,
+         25.9
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.669642857142857,
+        "dtau": 15.62,
+        "ddecode": 14.58,
+        "pos_arm": [
+         73.7,
+         44.2,
+         29.9,
+         19.2
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.6936936936936937,
+        "dtau": 7.93,
+        "ddecode": 6.97,
+        "pos_arm": [
+         72.5,
+         44.6,
+         31.5,
+         20.7
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.475206611570248,
+        "dtau": -9.09,
+        "ddecode": -9.17,
+        "pos_arm": [
+         69.0,
+         42.1,
+         24.4,
+         12.0
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    },
+    "f2xx-s": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 0.338,
+      "dtau_signs": "6+/6-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 1.962,
+      "ddecode_signs": "6+/6-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.4825581395348837,
+        "dtau": 1.74,
+        "ddecode": 3.52,
+        "pos_arm": [
+         82.0,
+         66.3,
+         55.2,
+         44.8
+        ],
+        "pos_ref": [
+         81.1,
+         65.1,
+         52.6,
+         43.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.3093922651933703,
+        "dtau": 11.6,
+        "ddecode": 13.34,
+        "pos_arm": [
+         80.7,
+         64.6,
+         47.5,
+         38.1
+        ],
+        "pos_ref": [
+         75.7,
+         55.9,
+         35.6,
+         29.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.995,
+        "tau_arm": 2.8254716981132075,
+        "dtau": -5.66,
+        "ddecode": -3.01,
+        "pos_arm": [
+         67.0,
+         47.6,
+         37.3,
+         30.7
+        ],
+        "pos_ref": [
+         69.0,
+         54.5,
+         41.5,
+         34.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3450980392156864,
+        "tau_arm": 2.5126050420168067,
+        "dtau": 7.14,
+        "ddecode": 8.77,
+        "pos_arm": [
+         67.2,
+         39.9,
+         27.3,
+         16.8
+        ],
+        "pos_ref": [
+         65.9,
+         36.9,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.186131386861314,
+        "tau_arm": 2.6577777777777776,
+        "dtau": 21.57,
+        "ddecode": 22.09,
+        "pos_arm": [
+         72.0,
+         44.9,
+         28.4,
+         20.4
+        ],
+        "pos_ref": [
+         62.0,
+         30.7,
+         17.5,
+         8.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.611353711790393,
+        "tau_arm": 2.506276150627615,
+        "dtau": -4.02,
+        "ddecode": -2.03,
+        "pos_arm": [
+         72.4,
+         38.9,
+         24.3,
+         15.1
+        ],
+        "pos_ref": [
+         69.0,
+         42.8,
+         29.7,
+         19.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.502923976608187,
+        "tau_arm": 3.071794871794872,
+        "dtau": -12.31,
+        "ddecode": -10.3,
+        "pos_arm": [
+         75.9,
+         55.9,
+         42.1,
+         33.3
+        ],
+        "pos_ref": [
+         86.5,
+         69.0,
+         53.8,
+         40.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.1693121693121693,
+        "tau_arm": 2.907766990291262,
+        "dtau": -8.25,
+        "ddecode": -6.69,
+        "pos_arm": [
+         75.2,
+         51.5,
+         37.4,
+         26.7
+        ],
+        "pos_ref": [
+         81.0,
+         60.3,
+         42.3,
+         33.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.638766519823789,
+        "dtau": -8.37,
+        "ddecode": -6.74,
+        "pos_arm": [
+         62.6,
+         43.6,
+         33.0,
+         24.7
+        ],
+        "pos_ref": [
+         69.7,
+         49.5,
+         39.4,
+         29.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.2911877394636013,
+        "tau_arm": 2.4448979591836735,
+        "dtau": 6.71,
+        "ddecode": 7.78,
+        "pos_arm": [
+         66.9,
+         38.8,
+         23.7,
+         15.1
+        ],
+        "pos_ref": [
+         64.8,
+         34.5,
+         18.4,
+         11.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.5274261603375527,
+        "tau_arm": 2.1904761904761907,
+        "dtau": -13.33,
+        "ddecode": -11.66,
+        "pos_arm": [
+         59.7,
+         31.5,
+         18.3,
+         9.5
+        ],
+        "pos_ref": [
+         70.5,
+         39.7,
+         27.0,
+         15.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.243445692883895,
+        "tau_arm": 2.405622489959839,
+        "dtau": 7.23,
+        "ddecode": 8.47,
+        "pos_arm": [
+         68.3,
+         37.3,
+         23.3,
+         11.6
+        ],
+        "pos_ref": [
+         63.3,
+         33.3,
+         18.0,
+         9.7
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": -2.916,
+      "dtau_signs": "4+/8-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -2.947,
+      "ddecode_signs": "4+/8-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.6748466257668713,
+        "tau_arm": 3.4825581395348837,
+        "dtau": -5.23,
+        "ddecode": -5.28,
+        "pos_arm": [
+         82.0,
+         66.3,
+         55.2,
+         44.8
+        ],
+        "pos_ref": [
+         85.9,
+         74.2,
+         59.5,
+         47.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.422857142857143,
+        "tau_arm": 3.3093922651933703,
+        "dtau": -3.31,
+        "ddecode": -3.16,
+        "pos_arm": [
+         80.7,
+         64.6,
+         47.5,
+         38.1
+        ],
+        "pos_ref": [
+         82.9,
+         63.4,
+         52.0,
+         44.0
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.936274509803922,
+        "tau_arm": 2.8254716981132075,
+        "dtau": -3.77,
+        "ddecode": -3.33,
+        "pos_arm": [
+         67.0,
+         47.6,
+         37.3,
+         30.7
+        ],
+        "pos_ref": [
+         72.1,
+         52.9,
+         37.7,
+         30.9
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.5126050420168067,
+        "dtau": 3.61,
+        "ddecode": 3.03,
+        "pos_arm": [
+         67.2,
+         39.9,
+         27.3,
+         16.8
+        ],
+        "pos_ref": [
+         67.2,
+         39.7,
+         23.1,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.434959349593496,
+        "tau_arm": 2.6577777777777776,
+        "dtau": 9.15,
+        "ddecode": 8.34,
+        "pos_arm": [
+         72.0,
+         44.9,
+         28.4,
+         20.4
+        ],
+        "pos_ref": [
+         66.7,
+         41.1,
+         23.6,
+         12.2
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.506276150627615,
+        "dtau": 0.42,
+        "ddecode": 0.13,
+        "pos_arm": [
+         72.4,
+         38.9,
+         24.3,
+         15.1
+        ],
+        "pos_ref": [
+         69.2,
+         42.1,
+         25.0,
+         13.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1473684210526316,
+        "tau_arm": 3.071794871794872,
+        "dtau": -2.4,
+        "ddecode": -2.06,
+        "pos_arm": [
+         75.9,
+         55.9,
+         42.1,
+         33.3
+        ],
+        "pos_ref": [
+         76.3,
+         56.8,
+         46.8,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.921951219512195,
+        "tau_arm": 2.907766990291262,
+        "dtau": -0.49,
+        "ddecode": -0.67,
+        "pos_arm": [
+         75.2,
+         51.5,
+         37.4,
+         26.7
+        ],
+        "pos_ref": [
+         75.6,
+         53.7,
+         36.6,
+         26.3
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 2.638766519823789,
+        "dtau": -14.98,
+        "ddecode": -14.64,
+        "pos_arm": [
+         62.6,
+         43.6,
+         33.0,
+         24.7
+        ],
+        "pos_ref": [
+         73.6,
+         56.0,
+         46.1,
+         34.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.308880308880309,
+        "tau_arm": 2.4448979591836735,
+        "dtau": 5.89,
+        "ddecode": 5.83,
+        "pos_arm": [
+         66.9,
+         38.8,
+         23.7,
+         15.1
+        ],
+        "pos_ref": [
+         62.9,
+         36.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4958333333333336,
+        "tau_arm": 2.1904761904761907,
+        "dtau": -12.23,
+        "ddecode": -12.0,
+        "pos_arm": [
+         59.7,
+         31.5,
+         18.3,
+         9.5
+        ],
+        "pos_ref": [
+         65.4,
+         42.9,
+         24.6,
+         16.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.7227272727272727,
+        "tau_arm": 2.405622489959839,
+        "dtau": -11.65,
+        "ddecode": -11.55,
+        "pos_arm": [
+         68.3,
+         37.3,
+         23.3,
+         11.6
+        ],
+        "pos_ref": [
+         72.7,
+         50.0,
+         31.8,
+         17.7
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "per_position_accept": {
+    "b0": [
+     71.542,
+     47.683,
+     33.15,
+     23.775
+    ],
+    "l1b": [
+     72.542,
+     50.758,
+     35.508,
+     25.283
+    ],
+    "f3": [
+     72.658,
+     49.763,
+     34.15,
+     24.379
+    ],
+    "f2x": [
+     72.792,
+     50.408,
+     35.283,
+     26.104
+    ],
+    "f2xx": [
+     72.304,
+     48.658,
+     34.742,
+     25.133
+    ]
+   },
+   "parity_arms": [
+    "f3-u",
+    "f3-s",
+    "f2x-u",
+    "f2x-s",
+    "f2xx-u",
+    "f2xx-s"
+   ]
+  },
+  "combination_L3": {
+   "chain_done": true,
+   "time": "2026-12-25 04:40:56",
+   "prefix": "v5-",
+   "ref": "l1b",
+   "map": {
+    "b0": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 0.0,
+      "dtau_signs": "0+/0-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 0.0,
+      "ddecode_signs": "0+/0-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.291208791208791,
+        "tau_arm": 3.291208791208791,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         80.8,
+         63.7,
+         47.3,
+         37.4
+        ],
+        "pos_ref": [
+         80.8,
+         63.7,
+         47.3,
+         37.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 2.7990654205607477,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         78.0,
+         43.9,
+         34.1,
+         23.8
+        ],
+        "pos_ref": [
+         78.0,
+         43.9,
+         34.1,
+         23.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7431192660550456,
+        "tau_arm": 2.7431192660550456,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         71.1,
+         48.2,
+         33.5,
+         21.6
+        ],
+        "pos_ref": [
+         71.1,
+         48.2,
+         33.5,
+         21.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.425101214574899,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         71.7,
+         38.9,
+         19.4,
+         12.6
+        ],
+        "pos_ref": [
+         71.7,
+         38.9,
+         19.4,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3490196078431373,
+        "tau_arm": 2.3490196078431373,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         65.5,
+         37.6,
+         22.0,
+         9.8
+        ],
+        "pos_ref": [
+         65.5,
+         37.6,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4549180327868854,
+        "tau_arm": 2.4549180327868854,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         69.7,
+         36.5,
+         23.4,
+         16.0
+        ],
+        "pos_ref": [
+         69.7,
+         36.5,
+         23.4,
+         16.0
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.3093922651933703,
+        "tau_arm": 3.3093922651933703,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         80.1,
+         64.1,
+         48.1,
+         38.7
+        ],
+        "pos_ref": [
+         80.1,
+         64.1,
+         48.1,
+         38.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 2.9653465346534653,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         73.3,
+         53.5,
+         37.6,
+         32.2
+        ],
+        "pos_ref": [
+         73.3,
+         53.5,
+         37.6,
+         32.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8476190476190477,
+        "tau_arm": 2.8476190476190477,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         71.4,
+         49.0,
+         36.2,
+         28.1
+        ],
+        "pos_ref": [
+         71.4,
+         49.0,
+         36.2,
+         28.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.581896551724138,
+        "tau_arm": 2.581896551724138,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         70.7,
+         44.0,
+         27.2,
+         16.4
+        ],
+        "pos_ref": [
+         70.7,
+         44.0,
+         27.2,
+         16.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.06551724137931,
+        "tau_arm": 2.06551724137931,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         58.6,
+         27.2,
+         12.8,
+         7.9
+        ],
+        "pos_ref": [
+         58.6,
+         27.2,
+         12.8,
+         7.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.2481203007518795,
+        "tau_arm": 2.2481203007518795,
+        "dtau": 0.0,
+        "ddecode": 0.0,
+        "pos_arm": [
+         65.4,
+         34.2,
+         15.4,
+         9.8
+        ],
+        "pos_ref": [
+         65.4,
+         34.2,
+         15.4,
+         9.8
+        ]
+       }
+      ]
+     }
+    },
+    "l1b": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 5.098,
+      "dtau_signs": "8+/4-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 6.723,
+      "ddecode_signs": "9+/3-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.291208791208791,
+        "tau_arm": 3.652439024390244,
+        "dtau": 10.98,
+        "ddecode": 13.31,
+        "pos_arm": [
+         86.6,
+         73.8,
+         58.5,
+         46.3
+        ],
+        "pos_ref": [
+         80.8,
+         63.7,
+         47.3,
+         37.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 3.523529411764706,
+        "dtau": 25.88,
+        "ddecode": 26.2,
+        "pos_arm": [
+         86.5,
+         68.2,
+         54.1,
+         43.5
+        ],
+        "pos_ref": [
+         78.0,
+         43.9,
+         34.1,
+         23.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7431192660550456,
+        "tau_arm": 3.035532994923858,
+        "dtau": 10.66,
+        "ddecode": 13.03,
+        "pos_arm": [
+         72.6,
+         55.3,
+         43.1,
+         32.5
+        ],
+        "pos_ref": [
+         71.1,
+         48.2,
+         33.5,
+         21.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.3582677165354333,
+        "dtau": -2.76,
+        "ddecode": -1.21,
+        "pos_arm": [
+         63.8,
+         36.6,
+         22.8,
+         12.6
+        ],
+        "pos_ref": [
+         71.7,
+         38.9,
+         19.4,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3490196078431373,
+        "tau_arm": 2.4448979591836735,
+        "dtau": 4.08,
+        "ddecode": 5.56,
+        "pos_arm": [
+         66.9,
+         40.0,
+         24.1,
+         13.5
+        ],
+        "pos_ref": [
+         65.5,
+         37.6,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4549180327868854,
+        "tau_arm": 2.4508196721311473,
+        "dtau": -0.17,
+        "ddecode": 1.34,
+        "pos_arm": [
+         68.4,
+         41.8,
+         21.7,
+         13.1
+        ],
+        "pos_ref": [
+         69.7,
+         36.5,
+         23.4,
+         16.0
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.3093922651933703,
+        "tau_arm": 3.1036269430051813,
+        "dtau": -6.22,
+        "ddecode": -4.11,
+        "pos_arm": [
+         78.8,
+         57.0,
+         43.0,
+         31.6
+        ],
+        "pos_ref": [
+         80.1,
+         64.1,
+         48.1,
+         38.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.136125654450262,
+        "dtau": 5.76,
+        "ddecode": 7.14,
+        "pos_arm": [
+         80.1,
+         59.2,
+         41.9,
+         32.5
+        ],
+        "pos_ref": [
+         73.3,
+         53.5,
+         37.6,
+         32.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8476190476190477,
+        "tau_arm": 2.8798076923076925,
+        "dtau": 1.13,
+        "ddecode": 3.26,
+        "pos_arm": [
+         70.7,
+         50.5,
+         38.9,
+         27.9
+        ],
+        "pos_ref": [
+         71.4,
+         49.0,
+         36.2,
+         28.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.581896551724138,
+        "tau_arm": 2.376984126984127,
+        "dtau": -7.94,
+        "ddecode": -6.08,
+        "pos_arm": [
+         68.7,
+         38.9,
+         19.0,
+         11.1
+        ],
+        "pos_ref": [
+         70.7,
+         44.0,
+         27.2,
+         16.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.06551724137931,
+        "tau_arm": 2.4016064257028114,
+        "dtau": 16.27,
+        "ddecode": 16.98,
+        "pos_arm": [
+         71.1,
+         37.3,
+         19.3,
+         12.4
+        ],
+        "pos_ref": [
+         58.6,
+         27.2,
+         12.8,
+         7.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.2481203007518795,
+        "tau_arm": 2.326848249027237,
+        "dtau": 3.5,
+        "ddecode": 5.26,
+        "pos_arm": [
+         63.4,
+         39.3,
+         19.1,
+         10.9
+        ],
+        "pos_ref": [
+         65.4,
+         34.2,
+         15.4,
+         9.8
+        ]
+       }
+      ]
+     }
+    },
+    "combo": {
+     "vs_b0": {
+      "n_pairs": 12,
+      "dtau_mean": 3.359,
+      "dtau_signs": "9+/3-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": 4.867,
+      "ddecode_signs": "9+/3-",
+      "ddecode_verdict": "NOISE",
+      "class": "TOLERANT",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.291208791208791,
+        "tau_arm": 3.397727272727273,
+        "dtau": 3.24,
+        "ddecode": 5.79,
+        "pos_arm": [
+         82.4,
+         65.3,
+         51.7,
+         40.3
+        ],
+        "pos_ref": [
+         80.8,
+         63.7,
+         47.3,
+         37.4
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.7990654205607477,
+        "tau_arm": 3.082474226804124,
+        "dtau": 10.13,
+        "ddecode": 10.69,
+        "pos_arm": [
+         77.8,
+         55.2,
+         41.2,
+         34.0
+        ],
+        "pos_ref": [
+         78.0,
+         43.9,
+         34.1,
+         23.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.7431192660550456,
+        "tau_arm": 2.570815450643777,
+        "dtau": -6.28,
+        "ddecode": -2.92,
+        "pos_arm": [
+         57.5,
+         39.5,
+         33.0,
+         27.0
+        ],
+        "pos_ref": [
+         71.1,
+         48.2,
+         33.5,
+         21.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.425101214574899,
+        "tau_arm": 2.570815450643777,
+        "dtau": 6.01,
+        "ddecode": 6.57,
+        "pos_arm": [
+         71.2,
+         42.9,
+         26.6,
+         16.3
+        ],
+        "pos_ref": [
+         71.7,
+         38.9,
+         19.4,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.3490196078431373,
+        "tau_arm": 2.2911877394636013,
+        "dtau": -2.46,
+        "ddecode": -1.81,
+        "pos_arm": [
+         65.9,
+         34.9,
+         18.4,
+         10.0
+        ],
+        "pos_ref": [
+         65.5,
+         37.6,
+         22.0,
+         9.8
+        ]
+       },
+       {
+        "pair": [
+         "r1-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4549180327868854,
+        "tau_arm": 2.6343612334801763,
+        "dtau": 7.31,
+        "ddecode": 8.03,
+        "pos_arm": [
+         72.2,
+         48.9,
+         28.2,
+         14.1
+        ],
+        "pos_ref": [
+         69.7,
+         36.5,
+         23.4,
+         16.0
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code"
+        ],
+        "tau_ref": 3.3093922651933703,
+        "tau_arm": 3.3222222222222224,
+        "dtau": 0.39,
+        "ddecode": 2.11,
+        "pos_arm": [
+         81.7,
+         63.9,
+         48.3,
+         38.3
+        ],
+        "pos_ref": [
+         80.1,
+         64.1,
+         48.1,
+         38.7
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "en-code-2"
+        ],
+        "tau_ref": 2.9653465346534653,
+        "tau_arm": 3.056122448979592,
+        "dtau": 3.06,
+        "ddecode": 4.8,
+        "pos_arm": [
+         74.0,
+         57.1,
+         41.3,
+         33.2
+        ],
+        "pos_ref": [
+         73.3,
+         53.5,
+         37.6,
+         32.2
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8476190476190477,
+        "tau_arm": 2.8523809523809525,
+        "dtau": 0.17,
+        "ddecode": 2.33,
+        "pos_arm": [
+         73.3,
+         51.0,
+         35.7,
+         25.2
+        ],
+        "pos_ref": [
+         71.4,
+         49.0,
+         36.2,
+         28.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.581896551724138,
+        "tau_arm": 2.260377358490566,
+        "dtau": -12.45,
+        "ddecode": -10.63,
+        "pos_arm": [
+         64.9,
+         35.1,
+         16.6,
+         9.4
+        ],
+        "pos_ref": [
+         70.7,
+         44.0,
+         27.2,
+         16.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.06551724137931,
+        "tau_arm": 2.3864541832669324,
+        "dtau": 15.54,
+        "ddecode": 16.51,
+        "pos_arm": [
+         66.1,
+         37.5,
+         20.3,
+         14.7
+        ],
+        "pos_ref": [
+         58.6,
+         27.2,
+         12.8,
+         7.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-b0-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.2481203007518795,
+        "tau_arm": 2.6,
+        "dtau": 15.65,
+        "ddecode": 16.93,
+        "pos_arm": [
+         72.2,
+         45.2,
+         26.1,
+         16.5
+        ],
+        "pos_ref": [
+         65.4,
+         34.2,
+         15.4,
+         9.8
+        ]
+       }
+      ]
+     },
+     "vs_ref": {
+      "n_pairs": 12,
+      "dtau_mean": -1.238,
+      "dtau_signs": "4+/8-",
+      "dtau_verdict": "NOISE",
+      "ddecode_mean": -1.358,
+      "ddecode_signs": "4+/8-",
+      "ddecode_verdict": "NOISE",
+      "class": "PARITY",
+      "per_pair": [
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.652439024390244,
+        "tau_arm": 3.397727272727273,
+        "dtau": -6.97,
+        "ddecode": -6.64,
+        "pos_arm": [
+         82.4,
+         65.3,
+         51.7,
+         40.3
+        ],
+        "pos_ref": [
+         86.6,
+         73.8,
+         58.5,
+         46.3
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.523529411764706,
+        "tau_arm": 3.082474226804124,
+        "dtau": -12.52,
+        "ddecode": -12.29,
+        "pos_arm": [
+         77.8,
+         55.2,
+         41.2,
+         34.0
+        ],
+        "pos_ref": [
+         86.5,
+         68.2,
+         54.1,
+         43.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 3.035532994923858,
+        "tau_arm": 2.570815450643777,
+        "dtau": -15.31,
+        "ddecode": -14.12,
+        "pos_arm": [
+         57.5,
+         39.5,
+         33.0,
+         27.0
+        ],
+        "pos_ref": [
+         72.6,
+         55.3,
+         43.1,
+         32.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.3582677165354333,
+        "tau_arm": 2.570815450643777,
+        "dtau": 9.01,
+        "ddecode": 7.87,
+        "pos_arm": [
+         71.2,
+         42.9,
+         26.6,
+         16.3
+        ],
+        "pos_ref": [
+         63.8,
+         36.6,
+         22.8,
+         12.6
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4448979591836735,
+        "tau_arm": 2.2911877394636013,
+        "dtau": -6.29,
+        "ddecode": -6.98,
+        "pos_arm": [
+         65.9,
+         34.9,
+         18.4,
+         10.0
+        ],
+        "pos_ref": [
+         66.9,
+         40.0,
+         24.1,
+         13.5
+        ]
+       },
+       {
+        "pair": [
+         "r1-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.4508196721311473,
+        "tau_arm": 2.6343612334801763,
+        "dtau": 7.49,
+        "ddecode": 6.61,
+        "pos_arm": [
+         72.2,
+         48.9,
+         28.2,
+         14.1
+        ],
+        "pos_ref": [
+         68.4,
+         41.8,
+         21.7,
+         13.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code"
+        ],
+        "tau_ref": 3.1036269430051813,
+        "tau_arm": 3.3222222222222224,
+        "dtau": 7.04,
+        "ddecode": 6.49,
+        "pos_arm": [
+         81.7,
+         63.9,
+         48.3,
+         38.3
+        ],
+        "pos_ref": [
+         78.8,
+         57.0,
+         43.0,
+         31.6
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "en-code-2"
+        ],
+        "tau_ref": 3.136125654450262,
+        "tau_arm": 3.056122448979592,
+        "dtau": -2.55,
+        "ddecode": -2.19,
+        "pos_arm": [
+         74.0,
+         57.1,
+         41.3,
+         33.2
+        ],
+        "pos_ref": [
+         80.1,
+         59.2,
+         41.9,
+         32.5
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-code",
+         "ru-code"
+        ],
+        "tau_ref": 2.8798076923076925,
+        "tau_arm": 2.8523809523809525,
+        "dtau": -0.95,
+        "ddecode": -0.9,
+        "pos_arm": [
+         73.3,
+         51.0,
+         35.7,
+         25.2
+        ],
+        "pos_ref": [
+         70.7,
+         50.5,
+         38.9,
+         27.9
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "en-prose"
+        ],
+        "tau_ref": 2.376984126984127,
+        "tau_arm": 2.260377358490566,
+        "dtau": -4.91,
+        "ddecode": -4.85,
+        "pos_arm": [
+         64.9,
+         35.1,
+         16.6,
+         9.4
+        ],
+        "pos_ref": [
+         68.7,
+         38.9,
+         19.0,
+         11.1
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose"
+        ],
+        "tau_ref": 2.4016064257028114,
+        "tau_arm": 2.3864541832669324,
+        "dtau": -0.63,
+        "ddecode": -0.4,
+        "pos_arm": [
+         66.1,
+         37.5,
+         20.3,
+         14.7
+        ],
+        "pos_ref": [
+         71.1,
+         37.3,
+         19.3,
+         12.4
+        ]
+       },
+       {
+        "pair": [
+         "r2-l1b-prose",
+         "ru-prose-2"
+        ],
+        "tau_ref": 2.326848249027237,
+        "tau_arm": 2.6,
+        "dtau": 11.74,
+        "ddecode": 11.1,
+        "pos_arm": [
+         72.2,
+         45.2,
+         26.1,
+         16.5
+        ],
+        "pos_ref": [
+         63.4,
+         39.3,
+         19.1,
+         10.9
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "per_position_accept": {
+    "b0": [
+     71.358,
+     45.067,
+     29.75,
+     21.192
+    ],
+    "l1b": [
+     73.133,
+     49.825,
+     33.792,
+     23.992
+    ],
+    "combo": [
+     71.6,
+     48.042,
+     32.283,
+     23.25
+    ]
+   },
+   "parity_arms": [
+    "combo"
+   ]
+  },
+  "imatrix": {
+   "U": {
+    "file": "<local>",
+    "bytes": 1606368,
+    "sha256": "4bd3ba5d0ae4840ae65fe8c73437b8413cb1bb689cd8e68ba6e47af02e848b69",
+    "n_tensors": 48,
+    "counts_total": 8493871,
+    "by_group": {
+     "conv": {
+      "n": 10,
+      "count": 551375
+     },
+     "attn": {
+      "n": 20,
+      "count": 6468605
+     },
+     "ffn": {
+      "n": 15,
+      "count": 827035
+     },
+     "fc": {
+      "n": 1,
+      "count": 536590
+     },
+     "other": {
+      "n": 2,
+      "count": 110266
+     }
+    },
+    "max_over_mean": {
+     "blk.0.attn_k.weight": 441.91,
+     "blk.0.ffn_gate.weight": 6.61,
+     "fc.weight": 1665.53
+    }
+   },
+   "S": {
+    "file": "<local>",
+    "bytes": 1607072,
+    "sha256": "acf4f2550dcd95da1cee87d8e6f0fbb852441ca25931637c9fc6db964ad437e4",
+    "n_tensors": 48,
+    "counts_total": 295076,
+    "by_group": {
+     "conv": {
+      "n": 10,
+      "count": 50270
+     },
+     "attn": {
+      "n": 20,
+      "count": 154000
+     },
+     "ffn": {
+      "n": 15,
+      "count": 75405
+     },
+     "fc": {
+      "n": 1,
+      "count": 5347
+     },
+     "other": {
+      "n": 2,
+      "count": 10054
+     }
+    },
+    "max_over_mean": {
+     "blk.0.attn_k.weight": 698.38,
+     "blk.0.ffn_gate.weight": 15.23,
+     "fc.weight": 2271.69
+    }
+   },
+   "same_tensor_set": true,
+   "missing_in_s": []
+  }
  }
 }

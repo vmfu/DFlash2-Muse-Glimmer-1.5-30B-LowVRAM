@@ -50,7 +50,7 @@
    "size": 1360567968,
    "sha256": "e6de4b3869e2db30360965e1365fd50412b249cce7fc2da0a2812a632019c844",
    "released_as": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1b.gguf",
-   "role": "recommended",
+   "role": "balanced: no importance matrix, -17.5 % VRAM at parity",
    "vram_after_load_mib": 1285.06,
    "groups": {
     "norms": {
@@ -145,6 +145,113 @@
      "F32": 0.6,
      "Q2_K": 623.8
     }
+   }
+  },
+  "L3": {
+   "overrides": [
+    "blk\\..*\\.attn_(q|k|v|output)\\.weight=Q3_K",
+    "fc\\.weight=Q3_K",
+    "blk\\..*\\.(attn|ffn)_conv_proj\\.weight=Q3_K",
+    "blk\\..*\\.ffn_(gate|up|down)\\.weight=IQ2_XXS",
+    "selector_(predecessor|successor)\\.weight=Q6_K"
+   ],
+   "imatrix": {
+    "file": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-imatrix-ffn-onpolicy.dat",
+    "sha256": "b7b31ad632ab024cb732e7cb2b4f3cc31fa18d60aa0cc512356786e309f8e2ce",
+    "tensors": 15,
+    "observations": 827035,
+    "corpus": "on-policy: 24 profile requests, 2 agent sessions, 128k/128k/220k contexts"
+   },
+   "tensor_mib": 849.1,
+   "size": 903473312,
+   "sha256": "e0642d7fee440b86a2426f4143ca257664e699ccbba25eae573be4aed22b649f",
+   "released_as": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+   "role": "recommended (1.1.0)",
+   "vram_after_load_mib": 849.14,
+   "groups": {
+    "F32": 1.3,
+    "IQ2_XXS": 490.2,
+    "Q3_K": 275.8,
+    "Q4_K": 0.9,
+    "Q6_K": 80.9
+   }
+  }
+ },
+ "tested_not_released_1.1.0": {
+  "sensitivity_map": {
+   "A1": {
+    "group": "attn",
+    "vram_mib": 1241.9,
+    "dtau_vs_l1b": 3.982,
+    "sha256": "010aff9c8b5ce215"
+   },
+   "A2": {
+    "group": "fc",
+    "vram_mib": 1257.0,
+    "dtau_vs_l1b": 1.574,
+    "sha256": "3f1dac1c5505d45c"
+   },
+   "A3": {
+    "group": "conv",
+    "vram_mib": 1271.0,
+    "dtau_vs_l1b": 5.695,
+    "sha256": "a92a85a6741f7d40"
+   },
+   "A4": {
+    "group": "selectors",
+    "vram_mib": 1261.2,
+    "dtau_vs_l1b": 2.214,
+    "sha256": "abff4965011486a3"
+   },
+   "A5": {
+    "group": "selectors",
+    "vram_mib": 1248.1,
+    "dtau_vs_l1b": 2.099,
+    "sha256": "f678eb7400195f64"
+   }
+  },
+  "ffn_curve": {
+   "F3-U": {
+    "ffn": "IQ3_XXS",
+    "imatrix": "U",
+    "vram_mib": 1195.9,
+    "dtau_vs_l1b": 0.166,
+    "sha256": "365cfad2f20b8c25bf2714b04e0e5f2e4683b2c2f0cd24a1cb4e40dfe928dc32"
+   },
+   "F3-S": {
+    "ffn": "IQ3_XXS",
+    "imatrix": "S",
+    "vram_mib": 1195.9,
+    "dtau_vs_l1b": -1.923,
+    "sha256": "1d248ff58506651224d28e24045a436a8753537bfa7f30b6d42d41c52d0750d4"
+   },
+   "F2x-U": {
+    "ffn": "IQ2_XS",
+    "imatrix": "U",
+    "vram_mib": 1017.7,
+    "dtau_vs_l1b": 0.5,
+    "sha256": "43f7e841af9eb91778fc83ba8d5c3ffb53a53431550d3657b74387b152098465"
+   },
+   "F2x-S": {
+    "ffn": "IQ2_XS",
+    "imatrix": "S",
+    "vram_mib": 1017.7,
+    "dtau_vs_l1b": 0.323,
+    "sha256": "7f4a079cd9c79008c6511683c6c41946abf87e5e164ca28cf4aa28aa32a12657"
+   },
+   "F2xx-U": {
+    "ffn": "IQ2_XXS",
+    "imatrix": "U",
+    "vram_mib": 958.3,
+    "dtau_vs_l1b": 1.768,
+    "sha256": "3adbb105fc4a2ad5154a86dc0a6ca93bce8e5f8be15fb6c3a37e19e3d3ee0272"
+   },
+   "F2xx-S": {
+    "ffn": "IQ2_XXS",
+    "imatrix": "S",
+    "vram_mib": 958.3,
+    "dtau_vs_l1b": -2.916,
+    "sha256": "da5bb38ff186ce8c051d90f5287d0c850e63ce58d623f35d4555825190be243f"
    }
   }
  }

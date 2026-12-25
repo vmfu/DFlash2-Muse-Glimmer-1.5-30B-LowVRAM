@@ -109,3 +109,49 @@ Draft-vocabulary coverage on held-out generations: 5 846-token list 64.129–86.
 Per pair, profile: en-code 1.12; en-code-2 -8.81; ru-code -5.8; en-prose -8.43; ru-prose 10.18; ru-prose-2 1.89; en-code -0.59; en-code-2 -25.47; ru-code 5.0; en-prose -10.84; ru-prose 7.72; ru-prose-2 7.7; en-code -2.14; en-code-2 -14.42; ru-code -11.15; en-prose -16.08; ru-prose 4.42; ru-prose-2 6.37.
 
 Per pair, `n_max 15` greedy: en-code -0.84; ru-code -13.56; en-prose 25.89; ru-prose 15.04; en-code -12.78; ru-code -1.24; en-prose 2.02; ru-prose 8.29; en-code -6.67; ru-code -12.74. The card's own +9.6 % tau in this mode (4 pairs on its lane) did not reproduce on ten pairs here.
+
+## 9. Sensitivity map: one group at a time (1.1.0)
+
+Five more cards were built from the same BF16 source: the recommended L1b with exactly one tensor group changed. Each was measured against the official Q4_K and against L1b in one session with both of them, 8 pairs = 2 restarts × {code, prose} × {EN, RU}. No group loses tau; the positive means of attention and conv_proj are inside the ±10 % spread of single pairs and are read as parity.
+
+| Group changed (on top of L1b) | Draft VRAM, MiB | Δtau vs L1b | signs | Δtau vs official | signs |
+|---|---:|---:|---|---:|---|
+| attention q/k/v/output → Q3_K | 1241.9 | 3.982 % | 6+/2- | 2.995 % | 6+/2- |
+| fc → Q3_K | 1257.0 | 1.574 % | 5+/3- | 0.595 % | 4+/4- |
+| conv_proj (attn, ffn) → Q3_K | 1271.0 | 5.695 % | 6+/2- | 4.653 % | 4+/3- |
+| selectors → Q6_K | 1261.2 | 2.214 % | 4+/4- | 1.336 % | 5+/3- |
+| selectors → Q5_K | 1248.1 | 2.099 % | 6+/2- | 1.164 % | 4+/3- |
+
+L1b against the official card in the same session: -0.911 % (3+/5-). A blind Q2_K on the FFN had already been measured at −7…−10 % (section 7), so the 3-bit line is where the K-quants stop being free and the 2-bit line needs calibration — which is what the importance matrix provides.
+
+## 10. The FFN with an importance matrix, and two calibration corpora (1.1.0)
+
+Importance for the drafter's weights can only come from the drafter's own activations, so the matrix was collected in a live speculative session (stock llama.cpp with the `dflash-imatrix` collector patch by andrew-paul, instrumented build 13005) on the official Q4_K drafter, profile `n_max 4` probabilistic, temp 1.0. Only the 15 FFN tensors were calibrated (all other groups stay blind, as in L1b). Two corpora: **U**, on-policy — 24 profile requests (6 prompts × 4) plus two agent sessions (58 + 51 tool calls), then 128k prose, 128k code and 220k prose contexts with 1 500-token answers: 8.49 M observations; **S**, the short recipe of the community card — the same 6 prompts once: 0.30 M observations.
+
+| FFN type | Calibration | Draft VRAM, MiB | Saved | Δtau vs L1b | signs | Δtau vs official | signs |
+|---|---|---:|---:|---:|---|---:|---|
+| IQ3_XXS | U (on-policy) | 1195.9 | 23.2 % | 0.166 % | 5+/6- | 3.475 % | 8+/4- |
+| IQ3_XXS | S (6 short prompts) | 1195.9 | 23.2 % | -1.923 % | 4+/8- | 0.901 % | 6+/6- |
+| IQ2_XS | U (on-policy) | 1017.7 | 34.6 % | 0.5 % | 6+/6- | 3.356 % | 9+/3- |
+| IQ2_XS | S (6 short prompts) | 1017.7 | 34.6 % | 0.323 % | 7+/5- | 3.458 % | 8+/4- |
+| IQ2_XXS | U (on-policy) | 958.3 | 38.5 % | 1.768 % | 6+/6- | 4.709 % | 7+/4- |
+| IQ2_XXS | S (6 short prompts) | 958.3 | 38.5 % | -2.916 % | 4+/8- | 0.338 % | 6+/6- |
+
+All six cards are at parity with both references. The on-policy corpus U is not behind S anywhere (means +2.1 and +4.7 points ahead on IQ3_XXS and IQ2_XXS, level on IQ2_XS — all inside noise): a short corpus is enough for parity, the long one buys nothing measurable here. The blind Q2_K FFN of the 1.0.0 slim card lost 7…10 %; the calibrated IQ2_XXS FFN loses nothing at an even smaller size.
+
+Importance matrix files: U `b7b31ad632ab024c…` (15 tensors, 827 035 FFN observations, published as `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-imatrix-ffn-onpolicy.dat`); the full U before the FFN cut `4bd3ba5d0ae4840a…` (48 tensors, 8,493,871 observations); S `acf4f2550dcd95da…` (295,076 observations). max/mean of the input sums: fc 1666, `blk.0.ffn_gate` 6.6 (U) against 15.2 (S).
+
+## 11. The combination L3: everything that measured free, together (1.1.0)
+
+L3 = FFN IQ2_XXS (calibrated with U) + attention Q3_K + fc Q3_K + conv_proj Q3_K + selectors Q6_K; `selector_hidden` and `output` stay Q4_K, norms F32. One session with the official Q4_K and L1b, 2 restarts × {code, prose} × {EN, RU, a third prompt per kind} = 12 pairs.
+
+| Comparison | Pairs | Δtau | signs | Δdecode | Acceptance per position 0…3 |
+|---|---:|---:|---|---:|---|
+| L3 against the official Q4_K | 12 | 3.359 % | 9+/3- | 4.867 % (9+/3-) | 71.6 / 48.0 / 32.3 / 23.2 % against 71.4 / 45.1 / 29.8 / 21.2 % |
+| L3 against L1b | 12 | -1.238 % | 4+/8- | -1.358 % (4+/8-) | against 73.1 / 49.8 / 33.8 / 24.0 % |
+| Agent trajectories, greedy, 2 runs | 2 | +1.0 / +0.6 % | – | +2.7 / +2.1 % | acceptance 74.4 / 75.1 % against 73.4 / 74.5 % |
+
+Per pair against the official card: en-code 3.24; en-code-2 10.13; ru-code -6.28; en-prose 6.01; ru-prose -2.46; ru-prose-2 7.31; en-code 0.39; en-code-2 3.06; ru-code 0.17; en-prose -12.45; ru-prose 15.54; ru-prose-2 15.65.
+Per pair against L1b: en-code -6.97; en-code-2 -12.52; ru-code -15.31; en-prose 9.01; ru-prose -6.29; ru-prose-2 7.49; en-code 7.04; en-code-2 -2.55; ru-code -0.95; en-prose -4.91; ru-prose -0.63; ru-prose-2 11.74.
+
+Lossless (greedy, 400 tokens, 6 prompts): five near-ties with common prefixes of 558–1228 characters (139–307 tokens); `ru-prose-2` diverges at token 22 inside the echo of the prompt — the same class as the official card and every 1.0.0 card (section 6).
