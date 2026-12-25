@@ -29,7 +29,7 @@ tags:
 
 <div align="center"><sub>No sponsor, no funding: this project runs on likes alone. If this card helped, tap <b>♥</b> on the Hub.</sub></div>
 
-**The official DFlash-2 assistant of [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), re-quantized tensor by tensor for a 16 GB GPU — no training, the published weights with a smarter allocation (and, for L3, an importance matrix we collected ourselves). The recommended card frees 272 MiB of VRAM with no measurable loss (tau −1.3 % over 8 pairs, 2+/6− — noise; identical tau on agent trajectories, 4.03 against 4.03). The slim card frees 571 MiB for a 7 % tau trade-off. **LowVRAM-L3 (1.1.0)** frees 708 MiB (−45.5 %): the FFN in IQ2_XXS with an importance matrix collected on our own prompts, attention/fc/conv in Q3_K, selectors in Q6_K — tau +3.4 % against the official card and −1.2 % against L1b (noise, 12 pairs each), +2–3 % decode, and is the card we now run. And nothing else costs anything: attention, fc, conv_proj and the selectors were each measured one group at a time and none of them loses tau. And the profile that makes the whole setup faster: on this dense trunk `n_max 4` with probabilistic drafting is 18 % (code) to 45 % (prose) faster than the widely quoted `n_max 15`.**
+**The official DFlash-2 assistant of [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), re-quantized tensor by tensor for a 16 GB GPU — no training, the published weights with a smarter allocation and, for the FFN, an importance matrix we collected ourselves. The recommended card **LowVRAM-L3** frees **708 MiB of VRAM (−45.5 %)** with no measurable loss: tau +3.4 % against the official drafter over 12 pairs (9+/3−, noise), −1.2 % against the 1.0.0 recommended card, agent trajectories +1.0 / +0.6 %. The 1.0.0 cards stay as they were: **L1b** frees 272 MiB at parity without any importance matrix (tau −1.3 % over 8 pairs, 2+/6−; identical tau on agent trajectories, 4.03 against 4.03), and the slim card frees 571 MiB for a 7 % tau trade-off. And the profile that makes the whole setup faster: on this dense trunk `n_max 4` with probabilistic drafting is 18 % (code) to 45 % (prose) faster than the widely quoted `n_max 15`.**
 
 <img src="diagrams/vram.svg" alt="Draft VRAM per card: official Q4_K 1557 MiB, LowVRAM-L1b 1285, L1a 1223, L2b 986, L3 849" width="720">
 
@@ -37,16 +37,16 @@ tags:
 
 Muse Glimmer 1.5 30B is dense: on a 16 GB card with the IQ2_S trunk (ISTA GSQ-RCO) everything lives in VRAM — 8.7 GB of weights on the GPU, the 2.5 GB token embedding in system memory — and the official DFlash-2 drafter adds **1 557 MiB**. The KV cache grows only on the 13 global layers (13.3 KiB per token with f16), so on this model every megabyte of the drafter is context: 272 MiB is about 20 000 tokens of f16 context (39 000 with q8_0), 571 MiB about 43 000 (82 000).
 
-The drafter has 2.66 B parameters; 75 % of them are the FFN of its five blocks, 13 % the attention projections, 8 % the feature projection, 4 % the two selector tables. Meta ships it as Q4_K with two FFN-down and two attention-V tensors kept in Q6_K — already a tensor-wise allocation. We asked how much further that allocation goes before the drafter stops predicting, and changed one tensor group at a time to find out. The FFN in Q3_K costs nothing measurable — that is the recommended card.
+The drafter has 2.66 B parameters; 75 % of them are the FFN of its five blocks, 13 % the attention projections, 8 % the feature projection, 4 % the two selector tables. Meta ships it as Q4_K with two FFN-down and two attention-V tensors kept in Q6_K — already a tensor-wise allocation. We asked how much further that allocation goes before the drafter stops predicting, and changed one tensor group at a time to find out. The FFN in Q3_K costs nothing measurable — that is L1b, the recommended card of 1.0.0. With an importance matrix the FFN goes down to IQ2_XXS at the same parity, and attention, fc and conv_proj to Q3_K for free: that is L3, the recommended card since 1.1.0.
 
 ## What is in this repository
 
 | Card | Size | SHA-256 | What it is |
 |---|---:|---|---|
+| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf` | 0.90 GB | `e0642d7fee440b86a2426f4143ca257664e699ccbba25eae573be4aed22b649f` | **Recommended (1.1.0).** FFN IQ2_XXS calibrated with our importance matrix, attention/fc/conv Q3_K, selectors Q6_K: **849 MiB of VRAM (−45.5 %)** — tau +3.359 % vs official, -1.238 % vs L1b (noise, 12 pairs each), decode +4.9 % vs official |
 | `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1b.gguf` | 1.36 GB | `e6de4b3869e2db30360965e1365fd50412b249cce7fc2da0a2812a632019c844` | Recommended in 1.0.0. FFN Q3_K, selector tables Q8_0, everything else as official: **1 285 MiB of VRAM (−17.5 %) at parity** — tau −1.3 % (noise), +1.1 % decode, identical tau on agent trajectories |
 | `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L1a.gguf` | 1.30 GB | `ec60b604debd82383b4e6a91f26b722717e47439708f0a550d6f79f8c82146b2` | Balanced. FFN Q3_K, selector tables Q3_K: 1 223 MiB (−21.5 %), tau −3.7 % (noise) |
 | `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L2b.gguf` | 1.05 GB | `d90d0d905fb55376b9323091db5a1b81d7713d70f220028b90de32da22c7be3c` | Slim (1.0.0). FFN Q2_K, attention Q3_K: 986 MiB (−36.6 %) for a 7 % tau trade-off — superseded by L3, which is smaller and at parity |
-| `DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf` | 0.90 GB | `e0642d7fee440b86a2426f4143ca257664e699ccbba25eae573be4aed22b649f` | **Recommended (1.1.0).** FFN IQ2_XXS calibrated with our importance matrix, attention/fc/conv Q3_K, selectors Q6_K: **849 MiB of VRAM (−45.5 %)** — tau +3.359 % vs official, -1.238 % vs L1b (noise, 12 pairs each), decode +4.9 % vs official |
 
 The draft has no token embedding and no output head of its own: like the official card it borrows both from the running target model, so the card file is the whole cost of the drafter (plus 45 MiB of its own small KV cache). The type of every one of the 81 tensors is listed in `tensor-allocation/`, for the official card, the layouts we built (including L3 and the five sensitivity-map cards) and the community mix we measured against.
 
@@ -62,7 +62,7 @@ The draft has no token embedding and no output head of its own: like the officia
 | KV cache, 39 local SWA-2048 layers | 98 MiB | constant |
 | Drafter KV cache | 45 MiB | SWA 2048, independent of context |
 | Compute buffers | 102 + 239 MiB at `-ub 256` | 204 + 478 at `-ub 512` for 2.5 % of prefill |
-| **Free after load** | **4 271 MiB with L1b** (4 020 with the official card, 4 569 with L2b, 5 057 with L3) | this is what buys context |
+| **Free after load** | **5 057 MiB with L3** (4 271 with L1b, 4 020 with the official card, 4 569 with L2b) | this is what buys context |
 
 ## Quick start
 

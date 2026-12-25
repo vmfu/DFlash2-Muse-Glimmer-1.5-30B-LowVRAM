@@ -254,5 +254,25 @@
     "sha256": "da5bb38ff186ce8c051d90f5287d0c850e63ce58d623f35d4555825190be243f"
    }
   }
+ },
+ "imatrix_sources": {
+  "U_full": {
+   "file": "imatrix/U.dat (not published)",
+   "sha256": "4bd3ba5d0ae4840ae65fe8c73437b8413cb1bb689cd8e68ba6e47af02e848b69",
+   "tensors": 48,
+   "observations": 8493871
+  },
+  "S_full": {
+   "file": "imatrix/S.dat (not published)",
+   "sha256": "acf4f2550dcd95da1cee87d8e6f0fbb852441ca25931637c9fc6db964ad437e4",
+   "tensors": 48,
+   "observations": 295076
+  },
+  "U_ffn_published": {
+   "file": "DFlash2-Muse-Glimmer-1.5-30B-LowVRAM-imatrix-ffn-onpolicy.dat",
+   "sha256": "b7b31ad632ab024cb732e7cb2b4f3cc31fa18d60aa0cc512356786e309f8e2ce",
+   "tensors": 15,
+   "observations": 827035
+  }
  }
 }
