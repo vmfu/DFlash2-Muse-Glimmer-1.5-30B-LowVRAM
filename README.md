@@ -1,6 +1,6 @@
 ---
 license: apache-2.0
-library_name: llama.cpp
+library_name: gguf
 pipeline_tag: text-generation
 base_model: meta-models/Muse-Glimmer-1.5-30B
 base_model_relation: adapter
@@ -49,7 +49,7 @@ llama-server -m Muse-Glimmer-1.5-30B-GSQ-RCO-IQ2_S.gguf -ngl 99 \
 
 Older `huggingface_hub`: `huggingface-cli download …` instead of `hf download`. The flags after `--spec-type` are the measured profile, not defaults; `-ub 256` frees 341 MiB for a prefill difference inside run-to-run noise; raise `-c` for a longer window (at least 327 680 with our cards, 393 216 with `-ctk q8_0 -ctv q8_0`, 524 288 and more with `q4_0` — needles stay at 4/4 on every type) and keep half a gigabyte free after load. The full profile with every measurement is in [`profile.md`](profile.md) and in the collapsed sections below.
 
-<div align="center"><sub>No sponsor, no funding: this project runs on likes alone. If this card helped, tap <b>♥</b> on the Hub.</sub></div>
+*No sponsor, no funding: this project runs on likes alone. If this card helped, tap **♥** on the Hub.*
 
 ## Pick a card
 
