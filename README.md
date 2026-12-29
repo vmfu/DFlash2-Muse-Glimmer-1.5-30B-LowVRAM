@@ -24,7 +24,12 @@ tags:
 
 # DFlash2 drafter for Muse Glimmer 1.5 30B — −45.5 % drafter VRAM at parity
 
-[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FARRANCORE%2FDFlash2-Muse-Glimmer-1.5-30B-LowVRAM&query=%24.downloads&label=downloads&color=yellow)](https://huggingface.co/ARRANCORE/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/vmfu/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/vmfu/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM/blob/main/LICENSE)
+[![llama.cpp](https://img.shields.io/badge/runtime-llama.cpp%20%2B%20forks-green)](https://github.com/ggml-org/llama.cpp)
+[![GGUF](https://img.shields.io/badge/format-GGUF-lightgrey)](https://huggingface.co/docs/hub/gguf)
+[![Target](https://img.shields.io/badge/target-Muse%20Glimmer%201.5%2030B-orange)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+[![Code](https://img.shields.io/badge/build%20code-GitHub-black)](https://github.com/vmfu/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM)
+[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FARRANCORE%2FDFlash2-Muse-Glimmer-1.5-30B-LowVRAM&query=%24.downloads&label=downloads&color=yellow)](https://huggingface.co/ARRANCORE/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM?tab=downloads)
 
 <img src="cover.jpg" alt="LowVRAM-L3: 849 MiB of drafter VRAM (−45.5 % vs the official Q4_K), tau +3.4 % against the official drafter over 12 pairs (noise), −1.2 % against L1b; tensor architecture and quick start" width="100%">
 
