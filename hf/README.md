@@ -3,7 +3,7 @@ license: apache-2.0
 library_name: gguf
 pipeline_tag: text-generation
 base_model: meta-models/Muse-Glimmer-1.5-30B
-base_model_relation: adapter
+base_model_relation: drafter
 tags:
 - gguf
 - llama.cpp
